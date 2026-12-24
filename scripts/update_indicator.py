@@ -1,48 +1,43 @@
 import akshare as ak
 import pandas as pd
 import json
-from pathlib import Path
+import os
 
-DATA_PATH = Path("data/indicator.json")
-
-# 指数：创业板指 399006，中证红利 000922
-symbols = {
+JSON_PATH = "data/indicator.json"
+# 指数代码：创业板指 399006，中证红利 000922
+SYMBOLS = {
     "cyb": "399006",
-    "zhgh": "000922"
+    "zhdh": "000922"
 }
 
 def fetch_daily(code):
-    df = ak.stock_zh_index_daily(symbol=code)
+    # 使用新版 akshare 新浪指数接口
+    df = ak.index_zh_daily_sina(symbol=code)
     df = df[["date", "close"]].copy()
     df["date"] = pd.to_datetime(df["date"])
+    df = df.set_index("date")["close"]
     return df
 
-def main():
-    df_cyb = fetch_daily(symbols["cyb"])
-    df_zhgh = fetch_daily(symbols["zhgh"])
-    df = pd.merge(df_cyb, df_zhgh, on="date", suffixes=("_cyb", "_zhgh"))
-    df = df.sort_values("date").reset_index(drop=True)
-    df["ratio"] = df["close_cyb"] / df["close_zhgh"]
+df_list = []
+for name, code in SYMBOLS.items():
+    s = fetch_daily(code)
+    s.name = name
+    df_list.append(s)
 
-    # 分位计算
-    df["pct_all"] = df["ratio"].rank(pct=True)
-    df["pct_5y"] = df["ratio"].rolling(250 * 5).rank(pct=True)
-    df["pct_1y"] = df["ratio"].rolling(250).rank(pct=True)
+df = pd.concat(df_list, axis=1).dropna()
+df["ratio"] = df["cyb"] / df["zhdh"]
+# 全历史百分位
+df["percentile"] = df["ratio"].rank(pct=True)
 
-    out = []
-    for _, row in df.iterrows():
-        out.append({
-            "date": row["date"].strftime("%Y-%m-%d"),
-            "cyb": float(row["close_cyb"]),
-            "zhgh": float(row["close_zhgh"]),
-            "ratio": float(row["ratio"]),
-            "pct_all": float(row["pct_all"]),
-            "pct_5y": float(row["pct_5y"]),
-            "pct_1y": float(row["pct_1y"])
-        })
-    DATA_PATH.parent.mkdir(exist_ok=True)
-    with DATA_PATH.open("w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
+out = []
+for dt, row in df.iterrows():
+    out.append({
+        "date": dt.strftime("%Y-%m-%d"),
+        "ratio": float(row["ratio"]),
+        "percentile": float(row["percentile"])
+    })
 
-if __name__ == "__main__":
-    main()
+with open(JSON_PATH, "w", encoding="utf-8") as f:
+    json.dump(out, f, ensure_ascii=False, indent=2)
+
+print(f"完成，共 {len(out)} 条记录写入 {JSON_PATH}")
