@@ -1,0 +1,26 @@
+name: Daily Indicator Update
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 8 * * 1-5'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install akshare pandas
+      - name: Run script
+        run: python scripts/update_indicator.py
+      - name: Commit & Push
+        run: |
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor }}@users.noreply.github.com"
+          git add .
+          git commit -m "auto update indicator data" || echo "no change"
+          git push
