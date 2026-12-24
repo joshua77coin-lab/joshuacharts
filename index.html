@@ -1,50 +1,53 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<title>创业板 / 中证红利 比值与分位</title>
+<meta charset="UTF-8">
+<title>创业板/中证红利 比值与分位</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-body{padding:20px;font-family:sans-serif;}
-.chart-box{width:100%;height:420px;margin-bottom:30px;}
+body {padding:20px;font-family:system-ui;max-width:1200px;margin:0 auto;}
+.chart-wrap {height:320px;margin-bottom:30px;}
 </style>
 </head>
 <body>
 <h2>创业板指数 / 中证红利指数</h2>
-<div class="chart-box">
+<div class="chart-wrap">
   <canvas id="ratioChart"></canvas>
 </div>
-<div class="chart-box">
-  <canvas id="percentChart"></canvas>
+<div class="chart-wrap">
+  <canvas id="pctChart"></canvas>
 </div>
 <script>
-async function loadData(){
-  const res = await fetch("./data/indicator.json");
-  return await res.json();
-}
-function draw(data){
-  const dates = data.map(d=>d.date);
-  const ratio = data.map(d=>d.ratio);
-  const pct = data.map(d=>d.percentile);
+async function load(){
+  const res = await fetch("data/indicator.json");
+  const arr = await res.json();
+  const dates = arr.map(x=>x.date);
+  const ratio = arr.map(x=>x.ratio);
+  const pct = arr.map(x=>x.percentile);
 
   new Chart(document.getElementById("ratioChart"),{
     type:"line",
     data:{
       labels:dates,
-      datasets:[{label:"比值（创业板/中证红利）",data:ratio,borderColor:"#2277dd",fill:false}]
+      datasets:[{label:"比值（创业板/红利）",data:ratio,borderColor:"#2563eb",fill:false,tension:0.2}]
     },
-    options:{responsive:true,maintainAspectRatio:false}
+    options:{responsive:true,maintainAspectRatio:false,scales:{x:{type:"time"}}}
   });
-  new Chart(document.getElementById("percentChart"),{
+  new Chart(document.getElementById("pctChart"),{
     type:"line",
     data:{
       labels:dates,
-      datasets:[{label:"历史百分位",data:pct,borderColor:"#dd5522",fill:false}]
+      datasets:[
+        {label:"历史百分位",data:pct,borderColor:"#16a34a",fill:false,tension:0.2},
+        {label:"80%",data:Array(dates.length).fill(0.8),borderColor:"#ef4444",borderDash:[6,4],pointRadius:0},
+        {label:"50%",data:Array(dates.length).fill(0.5),borderColor:"#f59e0b",borderDash:[6,4],pointRadius:0},
+        {label:"20%",data:Array(dates.length).fill(0.2),borderColor:"#3b82f6",borderDash:[6,4],pointRadius:0}
+      ]
     },
-    options:{responsive:true,maintainAspectRatio:false}
+    options:{responsive:true,maintainAspectRatio:false,scales:{x:{type:"time"},y:{min:0,max:1}}}
   });
 }
-loadData().then(draw);
+load();
 </script>
 </body>
 </html>
