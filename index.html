@@ -1,53 +1,218 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>创业板/中证红利 比值与分位</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-body {padding:20px;font-family:system-ui;max-width:1200px;margin:0 auto;}
-.chart-wrap {height:320px;margin-bottom:30px;}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>创业板指数 / 中证红利指数 比值与百分位</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #f7f8fa;
+      color: #1f2937;
+      padding: 24px;
+    }
+    .app { max-width: 1280px; margin: 0 auto; }
+    header { margin-bottom: 24px; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .subtitle { color: #6b7280; font-size: 13px; }
+    .status {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #eef2ff;
+      color: #3730a3;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.error { background: #fef2f2; color: #991b1b; }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 15px; margin: 0 0 16px; font-weight: 600; color: #374151; }
+    .chart-wrap { position: relative; height: 340px; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .metric {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .metric .label { font-size: 12px; color: #6b7280; margin-bottom: 6px; }
+    .metric .value { font-size: 20px; font-weight: 700; color: #111827; }
+    .metric .sub { font-size: 12px; color: #6b7280; margin-top: 4px; }
+  </style>
 </head>
 <body>
-<h2>创业板指数 / 中证红利指数</h2>
-<div class="chart-wrap">
-  <canvas id="ratioChart"></canvas>
-</div>
-<div class="chart-wrap">
-  <canvas id="pctChart"></canvas>
-</div>
-<script>
-async function load(){
-  const res = await fetch("data/indicator.json");
-  const arr = await res.json();
-  const dates = arr.map(x=>x.date);
-  const ratio = arr.map(x=>x.ratio);
-  const pct = arr.map(x=>x.percentile);
-
-  new Chart(document.getElementById("ratioChart"),{
-    type:"line",
-    data:{
-      labels:dates,
-      datasets:[{label:"比值（创业板/红利）",data:ratio,borderColor:"#2563eb",fill:false,tension:0.2}]
-    },
-    options:{responsive:true,maintainAspectRatio:false,scales:{x:{type:"time"}}}
-  });
-  new Chart(document.getElementById("pctChart"),{
-    type:"line",
-    data:{
-      labels:dates,
-      datasets:[
-        {label:"历史百分位",data:pct,borderColor:"#16a34a",fill:false,tension:0.2},
-        {label:"80%",data:Array(dates.length).fill(0.8),borderColor:"#ef4444",borderDash:[6,4],pointRadius:0},
-        {label:"50%",data:Array(dates.length).fill(0.5),borderColor:"#f59e0b",borderDash:[6,4],pointRadius:0},
-        {label:"20%",data:Array(dates.length).fill(0.2),borderColor:"#3b82f6",borderDash:[6,4],pointRadius:0}
-      ]
-    },
-    options:{responsive:true,maintainAspectRatio:false,scales:{x:{type:"time"},y:{min:0,max:1}}}
-  });
-}
-load();
-</script>
+  <div class="app">
+    <header>
+      <h1>创业板指数 / 中证红利指数</h1>
+      <div class="subtitle">价格比值 · 历史百分位 · 每日自动更新</div>
+      <div id="status" class="status">正在加载数据…</div>
+    </header>
+    <div class="card">
+      <h2>比值曲线</h2>
+      <div class="chart-wrap">
+        <canvas id="ratioChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h2>历史百分位</h2>
+      <div class="chart-wrap">
+        <canvas id="pctChart"></canvas>
+      </div>
+      <div class="meta">
+        <div class="metric">
+          <div class="label">最新日期</div>
+          <div class="value" id="lastDate">-</div>
+          <div class="sub">date</div>
+        </div>
+        <div class="metric">
+          <div class="label">最新比值</div>
+          <div class="value" id="lastRatio">-</div>
+          <div class="sub">cyb / zhdh</div>
+        </div>
+        <div class="metric">
+          <div class="label">当前百分位</div>
+          <div class="value" id="lastPct">-</div>
+          <div class="sub">全历史 rank</div>
+        </div>
+        <div class="metric">
+          <div class="label">判断区间</div>
+          <div class="value" id="lastZone">-</div>
+          <div class="sub">20% / 50% / 80%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const statusEl = document.getElementById('status');
+    function showStatus(msg, isError = false) {
+      statusEl.textContent = msg;
+      statusEl.classList.add('show');
+      statusEl.classList.toggle('error', isError);
+    }
+    async function load() {
+      try {
+        const res = await fetch('data/indicator.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('JSON 文件加载失败：HTTP ' + res.status);
+        const arr = await res.json();
+        if (!Array.isArray(arr) || arr.length === 0) throw new Error('indicator.json 为空或格式错误');
+        const dates = arr.map(x => x.date);
+        const ratio = arr.map(x => x.ratio);
+        const pct = arr.map(x => x.percentile);
+        drawRatio(dates, ratio);
+        drawPct(dates, pct);
+        fillMeta(arr);
+        showStatus('数据加载成功，共 ' + arr.length + ' 条记录', false);
+      } catch (err) {
+        console.error(err);
+        showStatus('加载失败：' + err.message, true);
+      }
+    }
+    function drawRatio(labels, data) {
+      const ctx = document.getElementById('ratioChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: '比值（创业板 / 中证红利）',
+            data,
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.08)',
+            borderWidth: 1.6,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            tension: 0.25,
+            fill: true
+          }]
+        },
+        options: buildOptions('比值')
+      });
+    }
+    function drawPct(labels, data) {
+      const ctx = document.getElementById('pctChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '历史百分位',
+              data,
+              borderColor: '#16a34a',
+              backgroundColor: 'rgba(22, 163, 74, 0.08)',
+              borderWidth: 1.6,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.25,
+              fill: true
+            },
+            { label: '80% 高阈值', data: Array(labels.length).fill(0.8), borderColor: '#ef4444', borderWidth:1.2, borderDash:[6,4], pointRadius:0, fill:false },
+            { label: '50% 中位线', data: Array(labels.length).fill(0.5), borderColor: '#f59e0b', borderWidth:1.2, borderDash:[6,4], pointRadius:0, fill:false },
+            { label: '20% 低阈值', data: Array(labels.length).fill(0.2), borderColor: '#3b82f6', borderWidth:1.2, borderDash:[6,4], pointRadius:0, fill:false }
+          ]
+        },
+        options: buildOptions('百分位', 0, 1)
+      });
+    }
+    function buildOptions(yLabel, yMin, yMax) {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { font:{size:12}, usePointStyle:true } },
+          tooltip: {
+            callbacks: {
+              title: items => items[0]?.label,
+              label: item => {
+                const v = item.parsed.y;
+                return v != null ? item.dataset.label + '：' + Number(v).toFixed(4) : null;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            type: 'category',
+            ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10, font:{size:11}, color:'#6b7280' },
+            grid: { display: false }
+          },
+          y: {
+            min: yMin,
+            max: yMax,
+            title: { display: true, text: yLabel },
+            ticks: { font:{size:11}, color:'#6b7280' },
+            grid: { color: 'rgba(17, 24, 39, 0.06)' }
+          }
+        }
+      };
+    }
+    function fillMeta(arr) {
+      const last = arr[arr.length - 1];
+      document.getElementById('lastDate').textContent = last.date;
+      document.getElementById('lastRatio').textContent = Number(last.ratio).toFixed(4);
+      document.getElementById('lastPct').textContent = Number(last.percentile).toFixed(4);
+      let zone = '中性区间';
+      if (last.percentile <= 0.2) zone = '低分位区间';
+      else if (last.percentile >= 0.8) zone = '高分位区间';
+      document.getElementById('lastZone').textContent = zone;
+    }
+    load();
+  </script>
 </body>
 </html>
