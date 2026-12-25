@@ -106,7 +106,7 @@
     }
     async function load() {
       try {
-        const res = await fetch('data/indicator.json', { cache: 'no-cache' });
+        const res = await fetch('./data/indicator.json', { cache: 'no-cache' });
         if (!res.ok) throw new Error('JSON 文件加载失败：HTTP ' + res.status);
         const arr = await res.json();
         if (!Array.isArray(arr) || arr.length === 0) throw new Error('indicator.json 为空或格式错误');
