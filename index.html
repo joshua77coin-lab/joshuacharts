@@ -3,215 +3,963 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>创业板指数 / 中证红利指数 比值与百分位</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <title>创业板 / 中证红利相对强弱看板</title>
+  <script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --muted-2: #9ca3af;
+      --border: #e5e7eb;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --orange: #d97706;
+      --orange-soft: #fffbeb;
+      --purple: #7c3aed;
+      --shadow: 0 12px 34px rgba(15, 23, 42, 0.07);
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
+      padding: 28px 18px 44px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% -8%, rgba(37, 99, 235, 0.13), transparent 34%),
+        radial-gradient(circle at 92% 0%, rgba(5, 150, 105, 0.10), transparent 30%),
+        var(--bg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
         "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: #f7f8fa;
-      color: #1f2937;
-      padding: 24px;
     }
-    .app { max-width: 1280px; margin: 0 auto; }
-    header { margin-bottom: 24px; }
-    h1 { font-size: 22px; margin: 0 0 6px; }
-    .subtitle { color: #6b7280; font-size: 13px; }
-    .status {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      background: #eef2ff;
-      color: #3730a3;
-      display: none;
-    }
-    .status.show { display: block; }
-    .status.error { background: #fef2f2; color: #991b1b; }
-    .card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+
+    .container { max-width: 1320px; margin: 0 auto; }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
       margin-bottom: 20px;
     }
-    .card h2 { font-size: 15px; margin: 0 0 16px; font-weight: 600; color: #374151; }
-    .chart-wrap { position: relative; height: 340px; }
-    .meta {
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(23px, 3vw, 32px);
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    .subtitle {
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .status {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.82);
+      color: #1e40af;
+      font-size: 12px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+      white-space: nowrap;
+    }
+
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+    }
+
+    .status.error {
+      color: #991b1b;
+      border-color: rgba(220,38,38,0.2);
+      background: var(--red-soft);
+    }
+
+    .status.error::before {
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(220,38,38,0.12);
+    }
+
+    .card {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(229,231,235,0.92);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
     }
-    .metric {
+
+    .kpi {
+      position: relative;
+      overflow: hidden;
+      padding: 17px 17px 15px;
+    }
+
+    .kpi::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent, var(--blue));
+      opacity: 0.82;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-size: 25px;
+      line-height: 1.08;
+      font-weight: 780;
+      letter-spacing: -0.03em;
+    }
+
+    .kpi-sub {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .up { color: var(--red); }
+    .down { color: var(--green); }
+    .warn { color: var(--orange); }
+    .blue { color: var(--blue); }
+    .purple { color: var(--purple); }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .insight {
+      padding: 17px 18px;
+    }
+
+    .insight-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 750;
+      color: #374151;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .insight p {
+      margin: 0;
+      color: #4b5563;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .chart-card {
+      padding: 18px 18px 10px;
+      margin-bottom: 16px;
+    }
+
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .chart-title {
+      font-size: 15px;
+      font-weight: 760;
+      color: #1f2937;
+    }
+
+    .chart-desc {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .range-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .range-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #4b5563;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .range-btn:hover {
+      color: var(--blue);
+      border-color: #93c5fd;
+      background: var(--blue-soft);
+    }
+
+    .range-btn.active {
+      color: #fff;
+      border-color: var(--blue);
+      background: var(--blue);
+      box-shadow: 0 5px 14px rgba(37,99,235,0.22);
+    }
+
+    .chart {
+      width: 100%;
+      height: 380px;
+    }
+
+    .chart.mid { height: 350px; }
+
+    .table-card {
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: middle;
+    }
+
+    th {
+      color: #6b7280;
+      font-size: 12px;
+      font-weight: 700;
       background: #f9fafb;
-      border-radius: 10px;
-      padding: 14px;
     }
-    .metric .label { font-size: 12px; color: #6b7280; margin-bottom: 6px; }
-    .metric .value { font-size: 20px; font-weight: 700; color: #111827; }
-    .metric .sub { font-size: 12px; color: #6b7280; margin-top: 4px; }
+
+    tr:last-child td { border-bottom: 0; }
+
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .tag {
+      display: inline-flex;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tag.red { background: var(--red-soft); color: var(--red); }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.orange { background: var(--orange-soft); color: var(--orange); }
+    .tag.blue { background: var(--blue-soft); color: var(--blue); }
+
+    .footnote {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      padding: 2px 4px;
+    }
+
+    .error-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--red-soft);
+      color: #991b1b;
+      line-height: 1.85;
+      font-size: 13px;
+    }
+
+    .error-box.show { display: block; }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .insight-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 18px 12px 30px; }
+      .hero { flex-direction: column; }
+      .status { align-self: flex-start; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chart { height: 320px; }
+      .chart.mid { height: 310px; }
+      .chart-head { flex-direction: column; align-items: flex-start; }
+      .table-card { overflow-x: auto; }
+      table { min-width: 680px; }
+    }
   </style>
 </head>
+
 <body>
-  <div class="app">
-    <header>
-      <h1>创业板指数 / 中证红利指数</h1>
-      <div class="subtitle">价格比值 · 历史百分位 · 每日自动更新</div>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <h1>创业板指 / 中证红利相对强弱看板</h1>
+        <div class="subtitle">
+          比值 = 创业板指数收盘价 ÷ 中证红利指数收盘价。比值上行代表创业板相对红利走强，下行代表红利相对占优。
+          百分位用于观察当前比值在历史样本中的相对位置。
+        </div>
+      </div>
       <div id="status" class="status">正在加载数据…</div>
     </header>
-    <div class="card">
-      <h2>比值曲线</h2>
-      <div class="chart-wrap">
-        <canvas id="ratioChart"></canvas>
+
+    <section id="errorBox" class="error-box"></section>
+
+    <section class="kpi-grid">
+      <article class="card kpi" style="--accent:#2563eb">
+        <div class="kpi-label">最新交易日</div>
+        <div id="lastDate" class="kpi-value">—</div>
+        <div id="dailyChange" class="kpi-sub">等待数据</div>
+      </article>
+
+      <article class="card kpi" style="--accent:#7c3aed">
+        <div class="kpi-label">最新比值</div>
+        <div id="lastRatio" class="kpi-value purple">—</div>
+        <div id="momentum20" class="kpi-sub">20个交易日：—</div>
+      </article>
+
+      <article class="card kpi" style="--accent:#059669">
+        <div class="kpi-label">全历史分位</div>
+        <div id="allPct" class="kpi-value">—</div>
+        <div id="zoneTag" class="kpi-sub">等待计算</div>
+      </article>
+
+      <article class="card kpi" style="--accent:#d97706">
+        <div class="kpi-label">近5年滚动分位</div>
+        <div id="pct5y" class="kpi-value warn">—</div>
+        <div class="kpi-sub">自然年窗口，含当日</div>
+      </article>
+
+      <article class="card kpi" style="--accent:#64748b">
+        <div class="kpi-label">近10年滚动分位</div>
+        <div id="pct10y" class="kpi-value" style="color:#64748b">—</div>
+        <div class="kpi-sub">样本不足时显示“—”</div>
+      </article>
+    </section>
+
+    <section class="insight-grid">
+      <article class="card insight">
+        <div class="insight-title"><span class="dot" style="background:#2563eb"></span>当前状态解读</div>
+        <p id="interpretation">正在计算当前比值所处区间。</p>
+      </article>
+      <article class="card insight">
+        <div class="insight-title"><span class="dot" style="background:#d97706"></span>短中期变化</div>
+        <p id="momentumText">等待计算 20 日 / 60 日变化。</p>
+      </article>
+      <article class="card insight">
+        <div class="insight-title"><span class="dot" style="background:#059669"></span>口径提示</div>
+        <p>当前使用价格指数，未计入中证红利成分股分红再投资；滚动分位与全历史分位口径不同，不能直接等同。</p>
+      </article>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <div class="chart-title">比值走势、均值与历史极值</div>
+          <div class="chart-desc">支持鼠标悬停、滚轮缩放、底部滑块拖动；两张图缩放联动。</div>
+        </div>
+        <div class="range-group" id="rangeGroup">
+          <button class="range-btn" data-range="1y">近1年</button>
+          <button class="range-btn" data-range="3y">近3年</button>
+          <button class="range-btn" data-range="5y">近5年</button>
+          <button class="range-btn active" data-range="all">全部</button>
+        </div>
       </div>
+      <div id="ratioChart" class="chart"></div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <div class="chart-title">全历史 / 近5年 / 近10年百分位</div>
+          <div class="chart-desc">阈值线：20% 为低分位区，50% 为中位数，80% 为高分位区。</div>
+        </div>
+      </div>
+      <div id="pctChart" class="chart mid"></div>
+    </section>
+
+    <section class="card table-card">
+      <div class="chart-title" style="margin-bottom:12px">关键点位汇总</div>
+      <table>
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th class="num">数值</th>
+            <th>日期 / 区间</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody id="statsBody"></tbody>
+      </table>
+    </section>
+
+    <div class="footnote">
+      注：以上仅为历史数据统计与相对强弱展示，不构成任何投资建议。历史分位低不代表不会继续下跌，高分位也不代表立即回落。
     </div>
-    <div class="card">
-      <h2>历史百分位</h2>
-      <div class="chart-wrap">
-        <canvas id="pctChart"></canvas>
-      </div>
-      <div class="meta">
-        <div class="metric">
-          <div class="label">最新日期</div>
-          <div class="value" id="lastDate">-</div>
-          <div class="sub">date</div>
-        </div>
-        <div class="metric">
-          <div class="label">最新比值</div>
-          <div class="value" id="lastRatio">-</div>
-          <div class="sub">cyb / zhdh</div>
-        </div>
-        <div class="metric">
-          <div class="label">当前百分位</div>
-          <div class="value" id="lastPct">-</div>
-          <div class="sub">全历史 rank</div>
-        </div>
-        <div class="metric">
-          <div class="label">判断区间</div>
-          <div class="value" id="lastZone">-</div>
-          <div class="sub">20% / 50% / 80%</div>
-        </div>
-      </div>
-    </div>
-  </div>
+  </main>
+
   <script>
-    const statusEl = document.getElementById('status');
-    function showStatus(msg, isError = false) {
-      statusEl.textContent = msg;
-      statusEl.classList.add('show');
-      statusEl.classList.toggle('error', isError);
+    const DATA_URL = "./data/indicator.json";
+
+    const ratioChart = echarts.init(document.getElementById("ratioChart"));
+    const pctChart = echarts.init(document.getElementById("pctChart"));
+    ratioChart.group = "indicator-dashboard";
+    pctChart.group = "indicator-dashboard";
+    echarts.connect("indicator-dashboard");
+
+    let rows = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    function setStatus(text, isError = false) {
+      const el = $("status");
+      el.textContent = text;
+      el.classList.toggle("error", isError);
     }
-    async function load() {
-      try {
-        const res = await fetch('./data/indicator.json', { cache: 'no-cache' });
-        if (!res.ok) throw new Error('JSON 文件加载失败：HTTP ' + res.status);
-        const arr = await res.json();
-        if (!Array.isArray(arr) || arr.length === 0) throw new Error('indicator.json 为空或格式错误');
-        const dates = arr.map(x => x.date);
-        const ratio = arr.map(x => x.ratio);
-        const pct = arr.map(x => x.percentile);
-        drawRatio(dates, ratio);
-        drawPct(dates, pct);
-        fillMeta(arr);
-        showStatus('数据加载成功，共 ' + arr.length + ' 条记录', false);
-      } catch (err) {
-        console.error(err);
-        showStatus('加载失败：' + err.message, true);
+
+    function showError(message) {
+      const box = $("errorBox");
+      box.classList.add("show");
+      box.innerHTML = message;
+      setStatus("数据加载失败", true);
+    }
+
+    function fmt(n, digits = 4) {
+      if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+      return Number(n).toFixed(digits);
+    }
+
+    function pctFmt(n, digits = 1) {
+      if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+      return (Number(n) * 100).toFixed(digits) + "%";
+    }
+
+    function signedFmt(n, digits = 2) {
+      if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+      const v = Number(n);
+      return (v >= 0 ? "+" : "") + v.toFixed(digits) + "%";
+    }
+
+    function parseDate(s) {
+      return new Date(s + "T00:00:00");
+    }
+
+    function shiftYears(dateStr, years) {
+      const d = parseDate(dateStr);
+      d.setFullYear(d.getFullYear() - years);
+      return d;
+    }
+
+    function averageRankPercentile(sortedValues, current) {
+      let below = 0;
+      let equal = 0;
+
+      for (const v of sortedValues) {
+        if (v < current) below++;
+        else if (v === current) equal++;
+        else break;
       }
+
+      const averageRank = below + (equal + 1) / 2;
+      return averageRank / sortedValues.length;
     }
-    function drawRatio(labels, data) {
-      const ctx = document.getElementById('ratioChart').getContext('2d');
-      new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [{
-            label: '比值（创业板 / 中证红利）',
-            data,
-            borderColor: '#2563eb',
-            backgroundColor: 'rgba(37, 99, 235, 0.08)',
-            borderWidth: 1.6,
-            pointRadius: 0,
-            pointHoverRadius: 4,
-            tension: 0.25,
-            fill: true
-          }]
-        },
-        options: buildOptions('比值')
-      });
+
+    function rollingPercentiles(data, years) {
+      const result = new Array(data.length).fill(null);
+      let start = 0;
+
+      for (let i = 0; i < data.length; i++) {
+        const cutoff = shiftYears(data[i].date, years);
+
+        while (start < i && parseDate(data[start].date) < cutoff) {
+          start++;
+        }
+
+        if (i - start + 1 < Math.min(252, Math.floor(years * 120))) {
+          continue;
+        }
+
+        const windowValues = data.slice(start, i + 1).map((d) => d.ratio).sort((a, b) => a - b);
+        result[i] = averageRankPercentile(windowValues, data[i].ratio);
+      }
+
+      return result;
     }
-    function drawPct(labels, data) {
-      const ctx = document.getElementById('pctChart').getContext('2d');
-      new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: '历史百分位',
-              data,
-              borderColor: '#16a34a',
-              backgroundColor: 'rgba(22, 163, 74, 0.08)',
-              borderWidth: 1.6,
-              pointRadius: 0,
-              pointHoverRadius: 4,
-              tension: 0.25,
-              fill: true
-            },
-            { label: '80% 高阈值', data: Array(labels.length).fill(0.8), borderColor: '#ef4444', borderWidth:1.2, borderDash:[6,4], pointRadius:0, fill:false },
-            { label: '50% 中位线', data: Array(labels.length).fill(0.5), borderColor: '#f59e0b', borderWidth:1.2, borderDash:[6,4], pointRadius:0, fill:false },
-            { label: '20% 低阈值', data: Array(labels.length).fill(0.2), borderColor: '#3b82f6', borderWidth:1.2, borderDash:[6,4], pointRadius:0, fill:false }
-          ]
-        },
-        options: buildOptions('百分位', 0, 1)
-      });
+
+    function calcStats(data) {
+      const ratios = data.map((d) => d.ratio);
+      const sorted = [...ratios].sort((a, b) => a - b);
+      const n = sorted.length;
+
+      const mean = ratios.reduce((a, b) => a + b, 0) / n;
+      const median = n % 2
+        ? sorted[(n - 1) / 2]
+        : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+
+      const max = data.reduce((a, b) => (b.ratio > a.ratio ? b : a), data[0]);
+      const min = data.reduce((a, b) => (b.ratio < a.ratio ? b : a), data[0]);
+
+      const oneYearCutoff = shiftYears(data[data.length - 1].date, 1);
+      const yearRows = data.filter((d) => parseDate(d.date) >= oneYearCutoff);
+      const yearMax = yearRows.reduce((a, b) => (b.ratio > a.ratio ? b : a), yearRows[0]);
+      const yearMin = yearRows.reduce((a, b) => (b.ratio < a.ratio ? b : a), yearRows[0]);
+
+      const last = data[data.length - 1];
+      const prev = data[data.length - 2] || null;
+      const d20 = data.length > 21 ? last.ratio / data[data.length - 21].ratio - 1 : null;
+      const d60 = data.length > 61 ? last.ratio / data[data.length - 61].ratio - 1 : null;
+
+      return { mean, median, max, min, yearMax, yearMin, last, prev, d20, d60 };
     }
-    function buildOptions(yLabel, yMin, yMax) {
+
+    function zoneInfo(p) {
+      if (p === null || p === undefined) {
+        return { text: "样本不足", cls: "blue", color: "#2563eb" };
+      }
+      if (p >= 0.8) return { text: "高分位区", cls: "red", color: "#dc2626" };
+      if (p <= 0.2) return { text: "低分位区", cls: "green", color: "#059669" };
+      if (p >= 0.65) return { text: "中高位置", cls: "orange", color: "#d97706" };
+      if (p <= 0.35) return { text: "中低位置", cls: "blue", color: "#2563eb" };
+      return { text: "中性区间", cls: "orange", color: "#d97706" };
+    }
+
+    function renderKpi(data, stats, p5, p10) {
+      const last = stats.last;
+      const prev = stats.prev;
+      const pAll = last.percentile;
+      const zone = zoneInfo(pAll);
+
+      $("lastDate").textContent = last.date;
+      $("lastRatio").textContent = fmt(last.ratio);
+      $("allPct").textContent = pctFmt(pAll);
+      $("pct5y").textContent = pctFmt(p5);
+      $("pct10y").textContent = pctFmt(p10);
+
+      if (prev) {
+        const diff = last.ratio - prev.ratio;
+        const change = diff / prev.ratio * 100;
+        const el = $("dailyChange");
+        el.className = "kpi-sub " + (diff >= 0 ? "up" : "down");
+        el.textContent = `${diff >= 0 ? "▲" : "▼"} ${fmt(Math.abs(diff))}（${signedFmt(change)}）较上一交易日`;
+      }
+
+      const m20 = $("momentum20");
+      m20.className = "kpi-sub " + (stats.d20 === null ? "" : stats.d20 >= 0 ? "up" : "down");
+      m20.textContent = "20个交易日：" + signedFmt(stats.d20 === null ? null : stats.d20 * 100);
+
+      $("zoneTag").innerHTML = `<span class="tag ${zone.cls}">${zone.text}</span>`;
+
+      const p5Text = p5 === null ? "近5年样本不足" : `近5年分位 ${pctFmt(p5)}`;
+      $("pct5y").nextElementSibling.textContent = p5Text;
+    }
+
+    function renderInsights(stats, p5, p10) {
+      const p = stats.last.percentile;
+      const zone = zoneInfo(p);
+
+      let main = "";
+      if (p >= 0.8) {
+        main = `当前全历史分位为 <b class="up">${pctFmt(p)}</b>，处于<b>高分位区域</b>，说明创业板相对红利的比值已位于历史较高位置。该状态代表相对强弱偏极端，但高分位本身不等于马上回落，需结合趋势、盈利周期和利率环境判断。`;
+      } else if (p <= 0.2) {
+        main = `当前全历史分位为 <b class="down">${pctFmt(p)}</b>，处于<b>低分位区域</b>，说明创业板相对红利的比值位于历史较低位置，红利相对占优。低分位本身不等于立即反转，需等待相对强弱企稳信号。`;
+      } else {
+        main = `当前全历史分位为 <b class="warn">${pctFmt(p)}</b>，处于<b>${zone.text}</b>，比值没有达到历史极端区域。`;
+      }
+
+      if (p5 !== null) {
+        const diff = p5 - p;
+        if (Math.abs(diff) >= 0.1) {
+          main += diff > 0
+            ? ` 近5年滚动分位高于全历史分位，说明近几年的相对强弱中枢高于长期样本。`
+            : ` 近5年滚动分位低于全历史分位，说明近几年的相对强弱中枢低于长期样本。`;
+        }
+      }
+
+      $("interpretation").innerHTML = main;
+
+      const parts = [];
+      parts.push(`20个交易日比值变化：<b class="${stats.d20 >= 0 ? "up" : "down"}">${signedFmt(stats.d20 === null ? null : stats.d20 * 100)}</b>`);
+      parts.push(`60个交易日变化：<b class="${stats.d60 >= 0 ? "up" : "down"}">${signedFmt(stats.d60 === null ? null : stats.d60 * 100)}</b>`);
+      parts.push(`近一年区间：${fmt(stats.yearMin.ratio)} ～ ${fmt(stats.yearMax.ratio)}`);
+      $("momentumText").innerHTML = parts.join("<br>");
+    }
+
+    function timeAxis() {
       return {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: {
-          legend: { position: 'top', labels: { font:{size:12}, usePointStyle:true } },
-          tooltip: {
-            callbacks: {
-              title: items => items[0]?.label,
-              label: item => {
-                const v = item.parsed.y;
-                return v != null ? item.dataset.label + '：' + Number(v).toFixed(4) : null;
-              }
-            }
-          }
-        },
-        scales: {
-          x: {
-            type: 'category',
-            ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10, font:{size:11}, color:'#6b7280' },
-            grid: { display: false }
-          },
-          y: {
-            min: yMin,
-            max: yMax,
-            title: { display: true, text: yLabel },
-            ticks: { font:{size:11}, color:'#6b7280' },
-            grid: { color: 'rgba(17, 24, 39, 0.06)' }
-          }
+        type: "time",
+        axisLine: { lineStyle: { color: "#d1d5db" } },
+        axisTick: { show: false },
+        axisLabel: { color: "#6b7280", fontSize: 11 },
+        splitLine: { show: false }
+      };
+    }
+
+    function tooltipStyle() {
+      return {
+        trigger: "axis",
+        backgroundColor: "rgba(17,24,39,0.94)",
+        borderWidth: 0,
+        padding: [10, 13],
+        textStyle: { color: "#fff", fontSize: 12 },
+        axisPointer: {
+          type: "cross",
+          lineStyle: { color: "rgba(17,24,39,0.28)" },
+          crossStyle: { color: "rgba(17,24,39,0.28)" },
+          label: { backgroundColor: "#111827" }
         }
       };
     }
-    function fillMeta(arr) {
-      const last = arr[arr.length - 1];
-      document.getElementById('lastDate').textContent = last.date;
-      document.getElementById('lastRatio').textContent = Number(last.ratio).toFixed(4);
-      document.getElementById('lastPct').textContent = Number(last.percentile).toFixed(4);
-      let zone = '中性区间';
-      if (last.percentile <= 0.2) zone = '低分位区间';
-      else if (last.percentile >= 0.8) zone = '高分位区间';
-      document.getElementById('lastZone').textContent = zone;
+
+    function renderRatioChart(data, stats) {
+      const seriesData = data.map((d) => [d.date, d.ratio]);
+
+      ratioChart.setOption({
+        animationDuration: 500,
+        grid: { left: 62, right: 30, top: 34, bottom: 76 },
+        tooltip: {
+          ...tooltipStyle(),
+          formatter: (params) => {
+            const list = (params || []).filter((p) => p.seriesName === "比值");
+            if (!list.length) return "";
+            const p = list[0];
+            return `
+              <div style="font-weight:700;margin-bottom:6px">${p.value[0]}</div>
+              <div style="display:flex;justify-content:space-between;gap:22px">
+                <span>${p.marker}比值</span>
+                <b>${fmt(p.value[1])}</b>
+              </div>`;
+          }
+        },
+        xAxis: timeAxis(),
+        yAxis: {
+          type: "value",
+          scale: true,
+          axisLabel: { color: "#6b7280", fontSize: 11 },
+          splitLine: { lineStyle: { color: "rgba(17,24,39,0.07)" } }
+        },
+        dataZoom: [
+          { type: "inside", throttle: 40 },
+          {
+            type: "slider",
+            height: 24,
+            bottom: 26,
+            borderColor: "#e5e7eb",
+            fillerColor: "rgba(37,99,235,0.13)",
+            handleStyle: { color: "#2563eb" },
+            textStyle: { color: "#6b7280", fontSize: 10 }
+          }
+        ],
+        series: [{
+          name: "比值",
+          type: "line",
+          data: seriesData,
+          smooth: 0.16,
+          symbol: "none",
+          lineStyle: { width: 2.3, color: "#2563eb" },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: "rgba(37,99,235,0.22)" },
+              { offset: 1, color: "rgba(37,99,235,0.01)" }
+            ])
+          },
+          markLine: {
+            symbol: "none",
+            label: {
+              position: "insideEndTop",
+              formatter: (p) => `均值 ${fmt(p.value)}`,
+              color: "#7c3aed",
+              fontSize: 11
+            },
+            lineStyle: { color: "#7c3aed", type: "dashed", width: 1.2 },
+            data: [{ yAxis: stats.mean }]
+          },
+          markPoint: {
+            symbol: "pin",
+            symbolSize: 58,
+            label: {
+              color: "#fff",
+              fontSize: 10,
+              lineHeight: 13,
+              formatter: (p) => `${Number(p.value[1]).toFixed(3)}\n${p.value[0].slice(0, 7)}`
+            },
+            data: [
+              {
+                name: "历史最高",
+                coord: [stats.max.date, stats.max.ratio],
+                value: [stats.max.date, stats.max.ratio],
+                itemStyle: { color: "#dc2626" }
+              },
+              {
+                name: "历史最低",
+                coord: [stats.min.date, stats.min.ratio],
+                value: [stats.min.date, stats.min.ratio],
+                itemStyle: { color: "#059669" }
+              }
+            ]
+          }
+        }]
+      });
     }
+
+    function renderPctChart(data, p5, p10) {
+      const allData = data.map((d) => [d.date, d.percentile]);
+      const p5Data = data.map((d, i) => p5[i] === null ? null : [d.date, p5[i]]).filter(Boolean);
+      const p10Data = data.map((d, i) => p10[i] === null ? null : [d.date, p10[i]]).filter(Boolean);
+
+      pctChart.setOption({
+        animationDuration: 500,
+        color: ["#059669", "#d97706", "#64748b"],
+        legend: {
+          top: 0,
+          right: 8,
+          icon: "roundRect",
+          itemWidth: 14,
+          itemHeight: 4,
+          textStyle: { color: "#4b5563", fontSize: 12 }
+        },
+        grid: { left: 62, right: 30, top: 42, bottom: 42 },
+        tooltip: {
+          ...tooltipStyle(),
+          formatter: (params) => {
+            const list = (params || []).filter((p) => p.seriesType === "line");
+            if (!list.length) return "";
+            const date = list[0].value[0];
+            const lines = [`<div style="font-weight:700;margin-bottom:6px">${date}</div>`];
+            list.forEach((p) => {
+              if (p.value && p.value[1] !== null && p.value[1] !== undefined) {
+                lines.push(`
+                  <div style="display:flex;justify-content:space-between;gap:22px">
+                    <span>${p.marker}${p.seriesName}</span>
+                    <b>${pctFmt(p.value[1])}</b>
+                  </div>`);
+              }
+            });
+            return lines.join("");
+          }
+        },
+        xAxis: timeAxis(),
+        yAxis: {
+          type: "value",
+          min: 0,
+          max: 1,
+          interval: 0.2,
+          axisLabel: { color: "#6b7280", fontSize: 11, formatter: (v) => `${Math.round(v * 100)}%` },
+          splitLine: { lineStyle: { color: "rgba(17,24,39,0.07)" } }
+        },
+        dataZoom: [{ type: "inside", throttle: 40 }],
+        series: [
+          {
+            name: "全历史分位",
+            type: "line",
+            data: allData,
+            smooth: 0.16,
+            symbol: "none",
+            lineStyle: { width: 2.3 },
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: "rgba(5,150,105,0.18)" },
+                { offset: 1, color: "rgba(5,150,105,0.01)" }
+              ])
+            },
+            markLine: {
+              symbol: "none",
+              label: { position: "end", fontSize: 11 },
+              data: [
+                {
+                  name: "80% 高分位",
+                  yAxis: 0.8,
+                  lineStyle: { color: "#dc2626", type: "dashed", width: 1.2 },
+                  label: { color: "#dc2626" }
+                },
+                {
+                  name: "50% 中位",
+                  yAxis: 0.5,
+                  lineStyle: { color: "#d97706", type: "dashed", width: 1.2 },
+                  label: { color: "#d97706" }
+                },
+                {
+                  name: "20% 低分位",
+                  yAxis: 0.2,
+                  lineStyle: { color: "#2563eb", type: "dashed", width: 1.2 },
+                  label: { color: "#2563eb" }
+                }
+              ]
+            }
+          },
+          {
+            name: "近5年分位",
+            type: "line",
+            data: p5Data,
+            smooth: 0.16,
+            symbol: "none",
+            lineStyle: { width: 1.8 }
+          },
+          {
+            name: "近10年分位",
+            type: "line",
+            data: p10Data,
+            smooth: 0.16,
+            symbol: "none",
+            lineStyle: { width: 1.8, type: "dashed" }
+          }
+        ]
+      });
+    }
+
+    function distanceText(current, extreme) {
+      const diff = current / extreme - 1;
+      return signedFmt(diff * 100);
+    }
+
+    function renderTable(stats, p5, p10) {
+      const last = stats.last.ratio;
+      const body = $("statsBody");
+
+      const rowsHtml = [
+        ["历史最高比值", fmt(stats.max.ratio), stats.max.date, `当前距高点 ${distanceText(last, stats.max.ratio)}`, "red"],
+        ["历史最低比值", fmt(stats.min.ratio), stats.min.date, `当前距低点 ${distanceText(last, stats.min.ratio)}`, "green"],
+        ["历史均值", fmt(stats.mean), "全部样本", `当前相对均值 ${distanceText(last, stats.mean)}`, "blue"],
+        ["历史中位数", fmt(stats.median), "全部样本", `当前相对中位数 ${distanceText(last, stats.median)}`, "blue"],
+        ["近一年最高", fmt(stats.yearMax.ratio), stats.yearMax.date, `当前距近一年高点 ${distanceText(last, stats.yearMax.ratio)}`, "red"],
+        ["近一年最低", fmt(stats.yearMin.ratio), stats.yearMin.date, `当前距近一年低点 ${distanceText(last, stats.yearMin.ratio)}`, "green"],
+        ["近5年滚动分位", pctFmt(p5), "截至最新日", "按近5年样本重新排名", "orange"],
+        ["近10年滚动分位", pctFmt(p10), "截至最新日", p10 === null ? "当前样本不足10年" : "按近10年样本重新排名", "blue"],
+        ["20 / 60交易日变化", `${signedFmt(stats.d20 === null ? null : stats.d20 * 100)} / ${signedFmt(stats.d60 === null ? null : stats.d60 * 100)}`, "短中期动量", "正值表示比值阶段上行", "blue"]
+      ];
+
+      body.innerHTML = rowsHtml.map((r) => `
+        <tr>
+          <td><b>${r[0]}</b></td>
+          <td class="num">${r[1]}</td>
+          <td>${r[2]}</td>
+          <td><span class="tag ${r[4]}">${r[3]}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function applyRange(range) {
+      if (!rows.length) return;
+
+      const lastDate = rows[rows.length - 1].date;
+      let startPercent = 0;
+
+      if (range !== "all") {
+        const years = Number(range.replace("y", ""));
+        const cutoff = shiftYears(lastDate, years);
+        const index = rows.findIndex((d) => parseDate(d.date) >= cutoff);
+        if (index > 0) startPercent = index / rows.length * 100;
+      }
+
+      ratioChart.dispatchAction({ type: "dataZoom", start: startPercent, end: 100 });
+      pctChart.dispatchAction({ type: "dataZoom", start: startPercent, end: 100 });
+    }
+
+    function bindRangeButtons() {
+      $("rangeGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest(".range-btn");
+        if (!btn) return;
+
+        document.querySelectorAll(".range-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyRange(btn.dataset.range);
+      });
+    }
+
+    async function load() {
+      try {
+        setStatus("正在读取数据…");
+
+        const res = await fetch(DATA_URL, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}，无法读取 data/indicator.json`);
+
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) throw new Error("JSON 为空或不是数组。");
+
+        rows = data
+          .filter((d) => d && d.date && Number.isFinite(Number(d.ratio)) && Number.isFinite(Number(d.percentile)))
+          .map((d) => ({ date: d.date, ratio: Number(d.ratio), percentile: Number(d.percentile) }))
+          .sort((a, b) => a.date.localeCompare(b.date));
+
+        if (!rows.length) throw new Error("没有合法的 date / ratio / percentile 字段。");
+
+        const stats = calcStats(rows);
+        const p5Series = rollingPercentiles(rows, 5);
+        const p10Series = rollingPercentiles(rows, 10);
+        const p5 = p5Series[p5Series.length - 1];
+        const p10 = p10Series[p10Series.length - 1];
+
+        renderKpi(rows, stats, p5, p10);
+        renderInsights(stats, p5, p10);
+        renderRatioChart(rows, stats);
+        renderPctChart(rows, p5Series, p10Series);
+        renderTable(stats, p5, p10);
+        bindRangeButtons();
+
+        setStatus(`已加载 ${rows.length} 条 · 截至 ${stats.last.date}`);
+      } catch (err) {
+        console.error(err);
+        showError(`
+          <b>看板加载失败。</b><br>
+          请检查：<br>
+          1. 仓库根目录下是否存在 <code>data/indicator.json</code>；<br>
+          2. JSON 是否为数组，并包含 <code>date</code>、<code>ratio</code>、<code>percentile</code>；<br>
+          3. GitHub Pages 是否已经部署完成；<br>
+          4. 按 Ctrl/Cmd + Shift + R 强制刷新，或按 F12 查看 Console 报错。<br><br>
+          原始错误：${err.message}
+        `);
+        setStatus("加载失败", true);
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      ratioChart.resize();
+      pctChart.resize();
+    });
+
     load();
   </script>
 </body>
