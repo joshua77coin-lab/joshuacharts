@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install dependencies
-        run: pip install akshare pandas
+        run: pip install akshare==1.20.95 pandas
       - name: Run script
         run: python scripts/update_indicator.py
       - name: Commit & Push
