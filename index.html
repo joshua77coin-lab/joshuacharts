@@ -8,7 +8,7 @@
 <script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 <style>
 :root{--bg:#eef3f9;--card:rgba(255,255,255,.95);--text:#0f172a;--text2:#334155;--muted:#64748b;--muted2:#94a3b8;--border:#e2e8f0;--soft:#edf2f7;--blue:#1d4ed8;--blue2:#2563eb;--blueBg:#eff6ff;--green:#047857;--green2:#059669;--greenBg:#ecfdf5;--red:#dc2626;--redBg:#fef2f2;--orange:#b45309;--orange2:#d97706;--orangeBg:#fffbeb;--purple:#6d28d9;--purpleBg:#f5f3ff;--slate:#475569;--slateBg:#f1f5f9;--shadow:0 14px 38px rgba(15,23,42,.08);--shadowLg:0 22px 60px rgba(15,23,42,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:28px 20px 44px;color:var(--text);background:radial-gradient(circle at 5% -10%,rgba(37,99,235,.16),transparent 34%),radial-gradient(circle at 96% -4%,rgba(5,150,105,.12),transparent 31%),linear-gradient(180deg,#f7f9fd,#eaf0f7 72%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}.container{max-width:1380px;margin:auto}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:16px}.eyebrow{display:inline-flex;gap:7px;align-items:center;margin-bottom:8px;padding:5px 10px;border:1px solid rgba(37,99,235,.16);border-radius:999px;background:rgba(255,255,255,.72);color:#1e40af;font-size:11px;font-weight:800;letter-spacing:.04em}.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue2)}h1{margin:0 0 8px;font-size:clamp(23px,3vw,33px);line-height:1.16;letter-spacing:-.035em;font-weight:840}.subtitle{max-width:900px;color:var(--muted);font-size:13px;line-height:1.8}.heroActions{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}.status{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(37,99,235,.16);border-radius:999px;background:rgba(255,255,255,.88);color:#1e40af;font-size:12px;font-weight:750;box-shadow:0 1px 2px rgba(15,23,42,.05);white-space:nowrap}.status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue2);box-shadow:0 0 0 4px rgba(37,99,235,.12)}.status.error{color:#991b1b;border-color:#fecaca;background:var(--redBg)}.status.error:before{background:var(--red)}.btn{border:1px solid var(--border);background:rgba(255,255,255,.92);color:var(--text2);border-radius:11px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:.16s}.btn:hover:not(:disabled){transform:translateY(-1px);border-color:#93c5fd;color:var(--blue);background:var(--blueBg)}.btn:disabled{opacity:.5;cursor:not-allowed}.notice{display:none;margin-bottom:14px;padding:13px 16px;border-radius:15px;border:1px solid #fde68a;background:linear-gradient(135deg,#fffbeb,#fff7ed);color:#92400e;font-size:13px;line-height:1.75}.notice.show{display:block}.card{background:var(--card);border:1px solid rgba(226,232,240,.92);border-radius:19px;box-shadow:var(--shadow)}.summary{padding:17px 19px;margin-bottom:14px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}.summary p{margin:0;color:#334155;font-size:13px;line-height:1.9}.summary b{color:#0f172a;font-weight:850}.chipRow{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;max-width:430px}.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:850;white-space:nowrap;border:1px solid transparent}.chip:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.chip.red{background:var(--redBg);color:var(--red)}.chip.green{background:var(--greenBg);color:var(--green)}.chip.orange{background:var(--orangeBg);color:var(--orange)}.chip.blue{background:var(--blueBg);color:var(--blue)}.chip.purple{background:var(--purpleBg);color:var(--purple)}.chip.slate{background:var(--slateBg);color:var(--slate)}.kpiGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:14px}.kpi{position:relative;overflow:hidden;padding:17px 17px 15px;transition:.18s}.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadowLg)}.kpi:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--accent)}.kpiLabel{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;font-weight:750;margin-bottom:10px}.kpiValue{font-size:clamp(21px,2vw,26px);line-height:1.08;font-weight:850;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.kpiSub{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.55;font-variant-numeric:tabular-nums}.up{color:var(--red)!important}.down{color:var(--green2)!important}.warn{color:var(--orange2)!important}.blue{color:var(--blue2)!important}.purple{color:var(--purple)!important}.slate{color:var(--slate)!important}.meter{position:relative;height:6px;margin-top:12px;border-radius:999px;background:linear-gradient(90deg,rgba(5,150,105,.22) 0 10%,#e8eef5 10% 90%,rgba(220,38,38,.20) 90% 100%)}.meterMarker{position:absolute;top:-3px;width:4px;height:12px;border-radius:99px;background:#0f172a;box-shadow:0 0 0 2px rgba(255,255,255,.9);transform:translateX(-50%)}.tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:850;white-space:nowrap}.tag.red{background:var(--redBg);color:var(--red)}.tag.green{background:var(--greenBg);color:var(--green)}.tag.orange{background:var(--orangeBg);color:var(--orange)}.tag.blue{background:var(--blueBg);color:var(--blue)}.tag.purple{background:var(--purpleBg);color:var(--purple)}.tag.slate{background:var(--slateBg);color:var(--slate)}.matrixGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:14px}.matrix{padding:16px 17px}.matrixTitle{font-size:13px;font-weight:850;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.metricRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--soft);font-size:12px}.metricRow:first-of-type{border-top:0;padding-top:0}.metricName{color:var(--muted);font-weight:650}.metricVal{font-weight:850;font-variant-numeric:tabular-nums;text-align:right}.chartCard{padding:19px 19px 9px;margin-bottom:14px}.chartHead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:8px}.chartTitle{font-size:16px;font-weight:850;letter-spacing:-.01em}.chartDesc{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6}.rangeStats{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:1px 0 7px;font-size:11.5px;color:var(--muted)}.rangeStats:empty{display:none}.rsLabel{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:#f1f5f9;color:#475569;font-weight:850}.rsItem{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.86);font-variant-numeric:tabular-nums}.rsItem b{font-size:12px;font-weight:900}.rsItem.hi{color:#b91c1c;background:#fff5f5;border-color:#fecaca}.rsItem.lo{color:#047857;background:#f0fdf4;border-color:#bbf7d0}.rsItem em{font-style:normal;color:inherit;opacity:.72;font-weight:800}.rsItem i{font-style:normal;color:var(--muted);font-weight:700}.chartActions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}.rangeGroup{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.syncBtn{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:850;cursor:pointer;transition:.16s}.syncBtn.off{border-color:var(--border);background:#fff;color:var(--muted)}.rangeBtn.custom{display:none;border-style:dashed;color:#92400e;background:#fffbeb;border-color:#fcd34d}.rangeBtn{border:1px solid var(--border);background:#fff;color:#475569;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:850;cursor:pointer;transition:.16s}.rangeBtn:hover{color:var(--blue);border-color:#93c5fd;background:var(--blueBg)}.rangeBtn.active{color:#fff;border-color:var(--blue2);background:linear-gradient(135deg,#1d4ed8,#2563eb);box-shadow:0 7px 17px rgba(37,99,235,.24)}.chart{width:100%;height:390px}.chart.mid{height:360px}.splitGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}.tableCard{padding:19px;margin-bottom:14px}.tableHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.tableWrap{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}th,td{padding:12px 11px;text-align:left;border-bottom:1px solid var(--soft);vertical-align:middle}th{color:var(--muted);font-size:12px;font-weight:850;background:#f8fafc}th:first-child{border-top-left-radius:12px;border-bottom-left-radius:12px}th:last-child{border-top-right-radius:12px;border-bottom-right-radius:12px}tbody tr{transition:background .14s}tbody tr:hover{background:#f8fbff}tbody tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td b{font-weight:820}.footnote{color:var(--muted);font-size:12px;line-height:1.85;padding:3px 5px}.errorBox{display:none;margin-bottom:14px;padding:18px 20px;border-radius:16px;background:var(--redBg);border:1px solid #fecaca;color:#991b1b;line-height:1.9;font-size:13px}.errorBox.show{display:block}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:28px 20px 44px;color:var(--text);background:radial-gradient(circle at 5% -10%,rgba(37,99,235,.16),transparent 34%),radial-gradient(circle at 96% -4%,rgba(5,150,105,.12),transparent 31%),linear-gradient(180deg,#f7f9fd,#eaf0f7 72%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}.container{max-width:1380px;margin:auto}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:16px}.eyebrow{display:inline-flex;gap:7px;align-items:center;margin-bottom:8px;padding:5px 10px;border:1px solid rgba(37,99,235,.16);border-radius:999px;background:rgba(255,255,255,.72);color:#1e40af;font-size:11px;font-weight:800;letter-spacing:.04em}.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue2)}h1{margin:0 0 8px;font-size:clamp(23px,3vw,33px);line-height:1.16;letter-spacing:-.035em;font-weight:840}.subtitle{max-width:900px;color:var(--muted);font-size:13px;line-height:1.8}.heroActions{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}.status{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(37,99,235,.16);border-radius:999px;background:rgba(255,255,255,.88);color:#1e40af;font-size:12px;font-weight:750;box-shadow:0 1px 2px rgba(15,23,42,.05);white-space:nowrap}.status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue2);box-shadow:0 0 0 4px rgba(37,99,235,.12)}.status.error{color:#991b1b;border-color:#fecaca;background:var(--redBg)}.status.error:before{background:var(--red)}.btn{border:1px solid var(--border);background:rgba(255,255,255,.92);color:var(--text2);border-radius:11px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:.16s}.btn:hover:not(:disabled){transform:translateY(-1px);border-color:#93c5fd;color:var(--blue);background:var(--blueBg)}.btn:disabled{opacity:.5;cursor:not-allowed}.notice{display:none;margin-bottom:14px;padding:13px 16px;border-radius:15px;border:1px solid #fde68a;background:linear-gradient(135deg,#fffbeb,#fff7ed);color:#92400e;font-size:13px;line-height:1.75}.notice.show{display:block}.card{background:var(--card);border:1px solid rgba(226,232,240,.92);border-radius:19px;box-shadow:var(--shadow)}.summary{padding:17px 19px;margin-bottom:14px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}.summary p{margin:0;color:#334155;font-size:13px;line-height:1.9}.summary b{color:#0f172a;font-weight:850}.chipRow{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;max-width:430px}.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:850;white-space:nowrap;border:1px solid transparent}.chip:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.chip.red{background:var(--redBg);color:var(--red)}.chip.green{background:var(--greenBg);color:var(--green)}.chip.orange{background:var(--orangeBg);color:var(--orange)}.chip.blue{background:var(--blueBg);color:var(--blue)}.chip.purple{background:var(--purpleBg);color:var(--purple)}.chip.slate{background:var(--slateBg);color:var(--slate)}.kpiGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:14px}.kpi{position:relative;overflow:hidden;padding:17px 17px 15px;transition:.18s}.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadowLg)}.kpi:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--accent)}.kpiLabel{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;font-weight:750;margin-bottom:10px}.kpiValue{font-size:clamp(21px,2vw,26px);line-height:1.08;font-weight:850;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.kpiSub{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.55;font-variant-numeric:tabular-nums}.up{color:var(--red)!important}.down{color:var(--green2)!important}.warn{color:var(--orange2)!important}.blue{color:var(--blue2)!important}.purple{color:var(--purple)!important}.slate{color:var(--slate)!important}.meter{position:relative;height:6px;margin-top:12px;border-radius:999px;background:linear-gradient(90deg,rgba(5,150,105,.22) 0 10%,#e8eef5 10% 90%,rgba(220,38,38,.20) 90% 100%)}.meterMarker{position:absolute;top:-3px;width:4px;height:12px;border-radius:99px;background:#0f172a;box-shadow:0 0 0 2px rgba(255,255,255,.9);transform:translateX(-50%)}.tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:850;white-space:nowrap}.tag.red{background:var(--redBg);color:var(--red)}.tag.green{background:var(--greenBg);color:var(--green)}.tag.orange{background:var(--orangeBg);color:var(--orange)}.tag.blue{background:var(--blueBg);color:var(--blue)}.tag.purple{background:var(--purpleBg);color:var(--purple)}.tag.slate{background:var(--slateBg);color:var(--slate)}.matrixGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:14px}.matrix{padding:16px 17px}.matrixTitle{font-size:13px;font-weight:850;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.metricRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--soft);font-size:12px}.metricRow:first-of-type{border-top:0;padding-top:0}.metricName{color:var(--muted);font-weight:650}.metricVal{font-weight:850;font-variant-numeric:tabular-nums;text-align:right}.chartCard{padding:19px 19px 9px;margin-bottom:14px}.chartHead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:8px}.chartTitle{font-size:16px;font-weight:850;letter-spacing:-.01em}.chartDesc{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6}.rangeStats{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:1px 0 7px;font-size:11.5px;color:var(--muted)}.rangeStats:empty{display:none}.rsLabel{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:#f1f5f9;color:#475569;font-weight:850}.rsItem{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.86);font-variant-numeric:tabular-nums}.rsItem b{font-size:12px;font-weight:900}.rsItem.hi{color:#b91c1c;background:#fff5f5;border-color:#fecaca}.rsItem.lo{color:#047857;background:#f0fdf4;border-color:#bbf7d0}.rsItem em{font-style:normal;color:inherit;opacity:.72;font-weight:800}.rsItem i{font-style:normal;color:var(--muted);font-weight:700}.chartActions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}.rangeGroup{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.syncBtn{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:850;cursor:pointer;transition:.16s}.syncBtn.off{border-color:var(--border);background:#fff;color:var(--muted)}.rangeBtn.custom{display:none;border-style:dashed;color:#92400e;background:#fffbeb;border-color:#fcd34d}.rangeBtn{border:1px solid var(--border);background:#fff;color:#475569;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:850;cursor:pointer;transition:.16s}.rangeBtn:hover{color:var(--blue);border-color:#93c5fd;background:var(--blueBg)}.rangeBtn.active{color:#fff;border-color:var(--blue2);background:linear-gradient(135deg,#1d4ed8,#2563eb);box-shadow:0 7px 17px rgba(37,99,235,.24)}.chart{width:100%;height:390px}.chart.mid{height:360px}.splitGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}.tableCard{padding:19px;margin-bottom:14px}.tableHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.tableWrap{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}th,td{padding:12px 11px;text-align:left;border-bottom:1px solid var(--soft);vertical-align:middle}th{color:var(--muted);font-size:12px;font-weight:850;background:#f8fafc}th:first-child{border-top-left-radius:12px;border-bottom-left-radius:12px}th:last-child{border-top-right-radius:12px;border-bottom-right-radius:12px}tbody tr{transition:background .14s}tbody tr:hover{background:#f8fbff}tbody tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td b{font-weight:820}.footnote{color:var(--muted);font-size:12px;line-height:1.85;padding:3px 5px}.errorBox{display:none;margin-bottom:14px;padding:18px 20px;border-radius:16px;background:var(--redBg);border:1px solid #fecaca;color:#991b1b;line-height:1.9;font-size:13px}.errorBox.show{display:block}.distStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:2px 0 10px}.distLegend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:0 2px 4px;color:var(--muted);font-size:11px;font-weight:850}.distLegend span{display:inline-flex;align-items:center;gap:6px}.distLegend i{width:14px;height:3px;border-radius:99px;display:inline-block}.distLegend .distHint{margin-left:auto;color:#94a3b8;font-weight:700}.distStat{padding:10px 12px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(180deg,#fff,#f8fafc);min-width:0}.distStatLabel{color:var(--muted);font-size:11px;font-weight:800;margin-bottom:5px}.distStatValue{font-size:16px;line-height:1.15;font-weight:900;font-variant-numeric:tabular-nums;color:#0f172a}.distStatSub{margin-top:4px;color:var(--muted);font-size:10.5px;line-height:1.45;font-variant-numeric:tabular-nums}@media(max-width:900px){.distStats{grid-template-columns:repeat(2,1fr)}}
 .kpi,.matrix,.chartCard,.tableCard,.summary{min-width:0}.splitGrid>*{min-width:0}.tableWrap{-webkit-overflow-scrolling:touch}@media(max-width:1180px){.kpiGrid{grid-template-columns:repeat(3,1fr)}.matrixGrid{grid-template-columns:repeat(2,1fr)}.splitGrid{grid-template-columns:1fr}.summary{grid-template-columns:1fr}.chipRow{justify-content:flex-start;max-width:none}}@media(max-width:760px){body{padding:17px 12px 30px;overflow-x:hidden}.hero{flex-direction:column}.heroActions{width:100%;align-items:flex-start}.kpiGrid{grid-template-columns:repeat(2,1fr);gap:10px}.matrixGrid{grid-template-columns:1fr}.chartCard,.tableCard{padding:15px 12px 7px}.chart{height:320px}.chart.mid{height:310px}.chartHead{flex-direction:column}.chartActions{align-items:flex-start;width:100%}.rangeGroup{justify-content:flex-start}.tableCard{padding:15px 11px}.tableWrap{overflow-x:auto}table{min-width:640px}}@media print{.heroActions,.rangeGroup,.btn{display:none!important}.card{box-shadow:none;break-inside:avoid}.kpi:hover{transform:none}}
 </style>
 </head>
@@ -49,7 +49,7 @@
 
 <section class="card chartCard">
  <div class="chartHead">
-  <div><div id="pctTitle" class="chartTitle">选定区间百分位</div><div class="chartDesc">按百分位图自己的统计区间整体排名；图内缩放只用于观察细节，不改变排名和阈值。95%为高分位线，10%为低分位线，50%为中位数。</div></div>
+  <div><div id="pctTitle" class="chartTitle">当前可见区间百分位</div><div class="chartDesc">按百分位图当前所选/缩放区间内的全部比值实时排名；95%为高分位线，10%为低分位线，50%为中位数。默认独立缩放，开启双图联动后与上图共享日期范围。</div></div>
   <div class="chartActions">
    <div class="rangeGroup" id="pctRangeGroup">
     <button class="rangeBtn" data-range="1y">近1年</button>
@@ -57,9 +57,10 @@
     <button class="rangeBtn" data-range="5y">近5年</button>
     <button class="rangeBtn" data-range="10y">近10年</button>
     <button class="rangeBtn active" data-range="all">全部</button>
+    <button class="rangeBtn custom" id="pctCustomRangeBtn" data-range="custom">自定义区间</button>
    </div>
    <div class="rangeGroup">
-    <button id="pctResetBtn" class="rangeBtn" type="button">重置视图</button>
+    <button id="pctResetBtn" class="rangeBtn" type="button">回到全部</button>
     <button id="syncToggle" class="syncBtn off" type="button" aria-pressed="false">双图联动：关</button>
    </div>
   </div>
@@ -69,7 +70,9 @@
 </section>
 
 <section class="card chartCard">
- <div class="chartHead"><div><div class="chartTitle">历史比值分布</div><div class="chartDesc">基于全部历史样本绘制，观察当前比值在长期频数分布中的位置。</div></div></div>
+ <div class="chartHead"><div><div class="chartTitle">历史比值分布</div><div class="chartDesc">基于全部历史样本绘制；柱体显示频数与占比，红线为最新比值，紫线为均值，橙线为中位数。</div></div></div>
+ <div class="distStats" id="distStats"></div>
+ <div class="distLegend"><span><i style="background:#dc2626"></i>最新比值</span><span><i style="background:#7c3aed"></i>均值</span><span><i style="background:#d97706"></i>中位数</span><span class="distHint">悬停柱体可查看区间频数与占比</span></div>
  <div id="distChart" class="chart mid"></div>
 </section>
 
@@ -186,6 +189,7 @@ function extremeMarkPoints(hi,lo,formatValue,showName,chart){
   };
   return hi.date===lo.date&&hi.value===lo.value?[make(hi,'hi')]:[make(hi,'hi'),make(lo,'lo')];
 }
+function rangeDisplayName(r){return {all:'全部', '1y':'近1年','3y':'近3年','5y':'近5年','10y':'近10年'}[r]||'自定义'}
 function updateRatioExtrema(){
   if(!rows.length)return;
   updateAxisDensity(ratioChart);
@@ -194,9 +198,10 @@ function updateRatioExtrema(){
   let hi=view[0],lo=view[0];
   view.forEach(d=>{if(d.ratio>hi.ratio)hi=d;if(d.ratio<lo.ratio)lo=d});
   hi={date:hi.date,value:hi.ratio};lo={date:lo.date,value:lo.ratio};
-  $('ratioRangeStats').innerHTML=rangeStatsHTML(view,hi,lo,v=>fmt(v,3),false);
-  ratioChart.setOption({series:[{markPoint:{data:extremeMarkPoints(hi,lo,v=>fmt(v,3),false,ratioChart)}}]});
   syncRangeButtons();
+  const ratioLabel=`${ratioRange==='custom'?'自定义缩放':rangeDisplayName(ratioRange)+'统计区间'} · ${view[0].date} 至 ${view.at(-1).date}`;
+  $('ratioRangeStats').innerHTML=rangeStatsHTML(view,hi,lo,v=>fmt(v,3),false,ratioLabel);
+  ratioChart.setOption({series:[{markPoint:{data:extremeMarkPoints(hi,lo,v=>fmt(v,3),false,ratioChart)}}]});
 }
 function derivedWindowPercentiles(view){
   const sorted=view.map(d=>d.ratio).sort((a,b)=>a-b);
@@ -213,41 +218,31 @@ function pctMarkLineData(q){
 function chartZoom(chart){
   return (((chart?.getOption?.()||{}).dataZoom)||[]).find(z=>Number.isFinite(+z.start)&&Number.isFinite(+z.end))||null;
 }
-function pctVisibleDomain(){
-  if(!pctCache)return null;
-  const {start,end}=pctCache,z=chartZoom(pctChart);
-  if(!z)return[start,end];
-  if(+z.startValue>1e11&&+z.endValue>1e11&&+z.endValue>=+z.startValue)return[+z.startValue-864e5,+z.endValue+864e5];
-  return[start+(end-start)*z.start/100-864e5,start+(end-start)*z.end/100+864e5];
-}
-function pctVisiblePoints(){
-  if(!pctCache)return[];
-  const[a,b]=pctVisibleDomain();
-  return pctCache.points.filter(x=>{const t=pd(x.date).getTime();return t>=a&&t<=b});
-}
 function syncViewport(source,target){
   if(!linkCharts||syncingViewport)return;
-  const domain=source===ratioChart?visibleDomain(ratioChart):pctVisibleDomain();
+  const domain=source===ratioChart?visibleDomain(ratioChart):visibleDomain(pctChart);
   if(!domain||!Number.isFinite(domain[0])||!Number.isFinite(domain[1]))return;
   syncingViewport=true;
-  try{target.dispatchAction({type:'dataZoom',startValue:domain[0],endValue:domain[1]})}finally{setTimeout(()=>{syncingViewport=false},90)}
+  try{target.dispatchAction({type:'dataZoom',startValue:domain[0],endValue:domain[1]})}finally{setTimeout(()=>{syncingViewport=false},120)}
 }
-function updatePctVisualStats(){
-  if(!pctCache)return;
-  const all=pctCache.points,z=chartZoom(pctChart);
-  const zoomed=!!z&&(z.start>.05||z.end<99.95);
-  const visible=pctVisiblePoints();
-  const use=visible.length?visible:all;
-  let hi=use[0],lo=use[0];
-  use.forEach(x=>{if(x.value>hi.value)hi=x;if(x.value<lo.value)lo=x});
-  const label=`${zoomed?'放大视图':'统计区间'} · ${use[0].date} 至 ${use.at(-1).date}`;
-  $('pctRangeStats').innerHTML=rangeStatsHTML(use,hi,lo,pct,false,label);
-  pctChart.setOption({series:[{markPoint:{data:extremeMarkPoints(hi,lo,pct,false,pctChart)}}]});
+function matchPctRange(view){
+  if(!view.length)return'custom';
+  const endT=pd(rows.at(-1).date).getTime(),startT=pd(view[0].date).getTime(),endView=pd(view.at(-1).date).getTime();
+  if(Math.abs(endView-endT)>18*DAY_MS)return'custom';
+  if(Math.abs(startT-pd(rows[0].date).getTime())<=18*DAY_MS)return'all';
+  for(const r of ['1y','3y','5y','10y']){
+    if(Math.abs(startT-presetStartValue(r))<=18*DAY_MS)return r;
+  }
+  return'custom';
 }
-function renderPctRange(r){
-  pctRange=r;
-  setRangeActive('pctRangeGroup',r);
-  const view=rangeRows(r);
+function syncPctRangeButtons(view){
+  pctRange=matchPctRange(view);
+  setRangeActive('pctRangeGroup',pctRange);
+}
+function updatePctAnalysis(){
+  if(!rows.length)return;
+  updateAxisDensity(pctChart);
+  const view=visibleRows(pctChart);
   if(view.length<2){
     pctCache=null;
     $('pctRangeStats').innerHTML='<span class="rsLabel">当前区间样本不足</span>';
@@ -256,25 +251,77 @@ function renderPctRange(r){
   const points=derivedWindowPercentiles(view);
   const vals=view.map(d=>d.ratio);
   const q10=quantile(vals,.1),q50=quantile(vals,.5),q95=quantile(vals,.95);
-  const start=pd(view[0].date).getTime(),end=pd(view.at(-1).date).getTime();
-  const tick=tickIntervalForSpan(end-start,pctChart.getWidth()||1200);
-  pctCache={view,points,start,end,q10,q50,q95,byDate:new Map(view.map(d=>[d.date,d]))};
+  let hi=points[0],lo=points[0];
+  points.forEach(x=>{if(x.value>hi.value)hi=x;if(x.value<lo.value)lo=x});
+  pctCache={view,points,q10,q50,q95,byDate:new Map(view.map(d=>[d.date,d]))};
+  const matched=matchPctRange(view);
+  pctRange=matched;
+  setRangeActive('pctRangeGroup',matched);
+  const label=`${matched==='custom'?'自定义区间':rangeDisplayName(matched)+'统计区间'} · ${view[0].date} 至 ${view.at(-1).date}`;
+  $('pctRangeStats').innerHTML=rangeStatsHTML(points,hi,lo,pct,false,label);
   pctChart.setOption({
-    xAxis:{min:start,max:end,minInterval:tick*.55,maxInterval:tick},
-    dataZoom:[{start:0,end:100}],
-    series:[{data:points.map(x=>[x.date,x.value]),markLine:{data:pctMarkLineData({q10,q50,q95})},markPoint:{data:[]}}]
+    series:[{
+      data:points.map(x=>[x.date,x.value]),
+      markLine:{data:pctMarkLineData({q10,q50,q95})},
+      markPoint:{data:extremeMarkPoints(hi,lo,pct,false,pctChart)}
+    }]
   });
-  requestAnimationFrame(updatePctVisualStats);
 }
-function resetPctZoom(){
-  pctChart.dispatchAction({type:'dataZoom',start:0,end:100});
-  updatePctVisualStats();
+function applyPctRange(r){
+  if(!rows.length||r==='custom')return;
+  pctRange=r;
+  setRangeActive('pctRangeGroup',r);
+  const startValue=presetStartValue(r),endValue=pd(rows.at(-1).date).getTime();
+  pctChart.dispatchAction({type:'dataZoom',startValue,endValue});
 }
-function schedulePctVisualStats(){cancelAnimationFrame(pctVisualRaf);pctVisualRaf=requestAnimationFrame(updatePctVisualStats)}
+function resetPctZoom(){applyPctRange('all')}
+function schedulePctAnalysis(){cancelAnimationFrame(pctVisualRaf);pctVisualRaf=requestAnimationFrame(updatePctAnalysis)}
 function scheduleRatioExtrema(){cancelAnimationFrame(ratioRaf);ratioRaf=requestAnimationFrame(()=>{updateRatioExtrema();syncViewport(ratioChart,pctChart)})}
 function ratioRender(st){const vals=rows.map(x=>x.ratio),ma20=vals.map((_,i)=>{const v=ma(vals,20,i);return v==null?null:[rows[i].date,v]}),ma60=vals.map((_,i)=>{const v=ma(vals,60,i);return v==null?null:[rows[i].date,v]}),ma250=vals.map((_,i)=>{const v=ma(vals,250,i);return v==null?null:[rows[i].date,v]});ratioChart.setOption({animationDuration:450,color:['#1d4ed8','#f59e0b','#7c3aed','#64748b'],legend:{top:0,right:8,icon:'roundRect',itemWidth:15,itemHeight:4,textStyle:{color:'#475569',fontWeight:700},data:['比值','MA20','MA60','MA250']},grid:{left:64,right:32,top:64,bottom:76},tooltip:{...tip(),formatter:p=>{const date=p[0]?.value?.[0]||p[0]?.axisValue;let h=`<b>${date}</b>`;p.forEach(x=>{if(x.value&&x.value[1]!=null)h+=`<br>${x.marker}${x.seriesName} <b>${fmt(x.value[1])}</b>`});return h}},xAxis:axis(ratioChart),yAxis:{type:'value',scale:true,axisLabel:{color:'#64748b'},splitLine:{lineStyle:{color:'rgba(100,116,139,.12)'}}},dataZoom:[{type:'inside'},{type:'slider',height:24,bottom:26,backgroundColor:'#f8fafc',fillerColor:'rgba(37,99,235,.13)',handleStyle:{color:'#2563eb'},textStyle:{color:'#64748b',fontSize:10}}],series:[{name:'比值',type:'line',data:rows.map(d=>[d.date,d.ratio]),smooth:.16,symbol:'none',lineStyle:{width:2.4},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(37,99,235,.20)'},{offset:1,color:'rgba(37,99,235,0)'}])},markLine:{symbol:'none',silent:true,label:{position:'insideStartTop',fontWeight:850,fontSize:11,backgroundColor:'rgba(255,255,255,.84)',padding:[3,6],borderRadius:6,textBorderColor:'rgba(255,255,255,.95)',textBorderWidth:3},data:[{yAxis:.7,lineStyle:{color:'rgba(220,38,38,.78)',type:'dashed',width:1.35},label:{color:'#dc2626',formatter:'高估提示 0.700'}},{yAxis:st.mean,lineStyle:{color:'#7c3aed',type:'dashed',width:1.25},label:{color:'#6d28d9',formatter:`均值 ${fmt(st.mean)}`}},{yAxis:.3,lineStyle:{color:'rgba(5,150,105,.82)',type:'dashed',width:1.35},label:{color:'#047857',formatter:'低估提示 0.300'}}]},markPoint:{symbol:'circle',symbolSize:9,label:{show:true,position:'top',fontSize:10,fontWeight:850,color:'#fff',padding:[4,7],borderRadius:7,formatter:p=>`${Number(p.value[1]).toFixed(3)} · ${p.value[0].slice(0,7)}`},data:[{coord:[st.max.date,st.max.ratio],value:[st.max.date,st.max.ratio],itemStyle:{color:'#dc2626',borderColor:'#fff',borderWidth:2},label:{backgroundColor:'#dc2626',offset:[0,8]}},{coord:[st.min.date,st.min.ratio],value:[st.min.date,st.min.ratio],itemStyle:{color:'#059669',borderColor:'#fff',borderWidth:2},label:{backgroundColor:'#059669',offset:[0,-8]}}]}},{name:'MA20',type:'line',data:ma20,smooth:true,symbol:'none',lineStyle:{width:1.25,opacity:.85}},{name:'MA60',type:'line',data:ma60,smooth:true,symbol:'none',lineStyle:{width:1.25,opacity:.85}},{name:'MA250',type:'line',data:ma250,smooth:true,symbol:'none',lineStyle:{width:1.4,type:'dashed',opacity:.9}}]})}
-function pctRender(){pctChart.setOption({animationDuration:450,grid:{left:64,right:32,top:34,bottom:58},tooltip:{...tip(),formatter:p=>{const x=p[0];if(!x||!x.value)return'';const d=pctCache?.byDate?.get(x.value[0]);return `<b>${x.value[0]}</b><br>${x.marker}区间百分位 <b>${pct(x.value[1])}</b>${d?`<br>对应比值 <b>${fmt(d.ratio,4)}</b>`:''}`}},xAxis:axis(pctChart),yAxis:{type:'value',min:0,max:1,interval:.2,axisLabel:{color:'#64748b',formatter:v=>Math.round(v*100)+'%'},splitLine:{lineStyle:{color:'rgba(100,116,139,.12)'}}},dataZoom:[{type:'inside',zoomOnMouseWheel:true,moveOnMouseMove:true,moveOnMouseWheel:false},{type:'slider',height:20,bottom:18,backgroundColor:'#f8fafc',fillerColor:'rgba(4,120,87,.13)',handleStyle:{color:'#047857'},textStyle:{color:'#64748b',fontSize:10}}],series:[{name:'区间内百分位',type:'line',data:[],smooth:.16,symbol:'none',lineStyle:{width:2.5,color:'#047857'},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(5,150,105,.18)'},{offset:1,color:'rgba(5,150,105,0)'}])},markArea:{silent:true,data:[[{yAxis:0,itemStyle:{color:'rgba(37,99,235,.055)'}},{yAxis:.1}],[{yAxis:.95,itemStyle:{color:'rgba(220,38,38,.055)'}},{yAxis:1}]]},markLine:{symbol:'none',silent:true,label:{position:'insideStartTop',fontWeight:850,fontSize:11,backgroundColor:'rgba(255,255,255,.84)',padding:[3,6],borderRadius:6,textBorderColor:'rgba(255,255,255,.95)',textBorderWidth:3},data:[{yAxis:.95,name:'95%',lineStyle:{color:'rgba(220,38,38,.78)',type:'dashed',width:1.35},label:{color:'#dc2626',formatter:'高估线 95%'}},{yAxis:.5,name:'50%',lineStyle:{color:'rgba(217,119,6,.68)',type:'dashed',width:1.2},label:{color:'#b45309',formatter:'中位数 50%'}},{yAxis:.1,name:'10%',lineStyle:{color:'rgba(37,99,235,.78)',type:'dashed',width:1.35},label:{color:'#1d4ed8',formatter:'低估线 10%'}}]},markPoint:{symbol:'circle',symbolSize:8,data:[],label:{fontSize:10,fontWeight:850,color:'#fff',padding:[4,7],borderRadius:7}}}]})}
-function distRender(st){const vals=rows.map(x=>x.ratio),min=Math.min(...vals),max=Math.max(...vals),bins=18,step=(max-min)/bins,counts=Array(bins).fill(0),labels=[];vals.forEach(v=>{let idx=Math.min(bins-1,Math.floor((v-min)/step));counts[idx]++});for(let i=0;i<bins;i++)labels.push((min+i*step).toFixed(2));const curIdx=Math.min(bins-1,Math.floor((st.last.ratio-min)/step));distChart.setOption({animationDuration:450,grid:{left:54,right:20,top:28,bottom:58},tooltip:{trigger:'axis',backgroundColor:'rgba(15,23,42,.95)',borderWidth:0,textStyle:{color:'#fff'},formatter:p=>`区间起点 ${p[0].axisValue}<br>样本数：<b>${p[0].data}</b>`},xAxis:{type:'category',data:labels,axisLabel:{color:'#64748b',fontSize:10,interval:3,rotate:35},axisLine:{lineStyle:{color:'#cbd5e1'}},axisTick:{show:false}},yAxis:{type:'value',axisLabel:{color:'#64748b',fontSize:11},splitLine:{lineStyle:{color:'rgba(100,116,139,.12)'}}},series:[{type:'bar',data:counts,barCategoryGap:'18%',itemStyle:{color:'rgba(37,99,235,.58)',borderRadius:[4,4,0,0]},markLine:{symbol:'none',label:{formatter:`当前 ${fmt(st.last.ratio,3)}`,color:'#dc2626',fontWeight:850,position:'insideEndTop'},lineStyle:{color:'#dc2626',width:2},data:[{xAxis:curIdx}]}}]})}
+function pctRender(){pctChart.setOption({animationDuration:450,grid:{left:64,right:32,top:34,bottom:58},tooltip:{...tip(),formatter:p=>{const x=p[0];if(!x||!x.value)return'';const d=pctCache?.byDate?.get(x.value[0]);return `<b>${x.value[0]}</b><br>${x.marker}区间百分位 <b>${pct(x.value[1])}</b>${d?`<br>对应比值 <b>${fmt(d.ratio,4)}</b>`:''}`}},xAxis:{...axis(pctChart),min:pd(rows[0].date).getTime(),max:pd(rows.at(-1).date).getTime()},yAxis:{type:'value',min:0,max:1,interval:.2,axisLabel:{color:'#64748b',formatter:v=>Math.round(v*100)+'%'},splitLine:{lineStyle:{color:'rgba(100,116,139,.12)'}}},dataZoom:[{type:'inside',zoomOnMouseWheel:true,moveOnMouseMove:true,moveOnMouseWheel:false},{type:'slider',height:20,bottom:18,backgroundColor:'#f8fafc',fillerColor:'rgba(4,120,87,.13)',handleStyle:{color:'#047857'},textStyle:{color:'#64748b',fontSize:10}}],series:[{name:'区间内百分位',type:'line',data:[],smooth:.16,symbol:'none',lineStyle:{width:2.5,color:'#047857'},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(5,150,105,.18)'},{offset:1,color:'rgba(5,150,105,0)'}])},markArea:{silent:true,data:[[{yAxis:0,itemStyle:{color:'rgba(37,99,235,.055)'}},{yAxis:.1}],[{yAxis:.95,itemStyle:{color:'rgba(220,38,38,.055)'}},{yAxis:1}]]},markLine:{symbol:'none',silent:true,label:{position:'insideStartTop',fontWeight:850,fontSize:11,backgroundColor:'rgba(255,255,255,.84)',padding:[3,6],borderRadius:6,textBorderColor:'rgba(255,255,255,.95)',textBorderWidth:3},data:[{yAxis:.95,name:'95%',lineStyle:{color:'rgba(220,38,38,.78)',type:'dashed',width:1.35},label:{color:'#dc2626',formatter:'高估线 95%'}},{yAxis:.5,name:'50%',lineStyle:{color:'rgba(217,119,6,.68)',type:'dashed',width:1.2},label:{color:'#b45309',formatter:'中位数 50%'}},{yAxis:.1,name:'10%',lineStyle:{color:'rgba(37,99,235,.78)',type:'dashed',width:1.35},label:{color:'#1d4ed8',formatter:'低估线 10%'}}]},markPoint:{symbol:'circle',symbolSize:8,data:[],label:{fontSize:10,fontWeight:850,color:'#fff',padding:[4,7],borderRadius:7}}}]})}
+function distRender(st){
+  const vals=rows.map(x=>x.ratio),n=vals.length;
+  const min=Math.min(...vals),max=Math.max(...vals),bins=24,step=(max-min)/bins;
+  const counts=Array(bins).fill(0),edges=Array.from({length:bins+1},(_,i)=>min+i*step);
+  vals.forEach(v=>{const idx=Math.min(bins-1,Math.floor((v-min)/step));counts[idx]++});
+  const labels=edges.slice(0,-1).map(v=>v.toFixed(3));
+  const curIdx=Math.min(bins-1,Math.floor((st.last.ratio-min)/step));
+  const mean=vals.reduce((a,b)=>a+b,0)/n;
+  const variance=vals.reduce((a,b)=>a+(b-mean)**2,0)/n,std=Math.sqrt(variance);
+  const q10=quantile(vals,.1),q25=quantile(vals,.25),q75=quantile(vals,.75),q90=quantile(vals,.9);
+  const cards=[
+    ['样本数',n.toLocaleString('zh-CN'),`${rows[0].date} 至 ${rows.at(-1).date}`],
+    ['最新比值',fmt(st.last.ratio,4),st.last.date],
+    ['全历史分位',pct(st.last.percentile),zone(st.last.percentile).text],
+    ['均值',fmt(st.mean,4),`中位数 ${fmt(st.med,4)}`],
+    ['标准差',fmt(std,4),`相对均值波动 ${pct(std/mean,1)}`],
+    ['中位数',fmt(st.med,4),`均值${st.mean>=st.med?'高于':'低于'}中位数`],
+    ['P10 / P90',`${fmt(q10,3)} / ${fmt(q90,3)}`,'80%历史样本落在该区间'],
+    ['P25 / P75',`${fmt(q25,3)} / ${fmt(q75,3)}`,'中间50%核心分布区间']
+  ];
+  $('distStats').innerHTML=cards.map(c=>`<div class="distStat"><div class="distStatLabel">${c[0]}</div><div class="distStatValue">${c[1]}</div><div class="distStatSub">${c[2]}</div></div>`).join('');
+  const lineLabel=color=>({color,fontWeight:900,fontSize:11,backgroundColor:'rgba(255,255,255,.88)',padding:[3,6],borderRadius:6,textBorderColor:'rgba(255,255,255,.96)',textBorderWidth:3});
+  const binIdx=v=>Math.min(bins-1,Math.max(0,Math.floor((v-min)/step)));
+  distChart.setOption({
+    animationDuration:450,
+    grid:{left:62,right:24,top:42,bottom:62},
+    tooltip:{trigger:'axis',backgroundColor:'rgba(15,23,42,.95)',borderWidth:0,padding:[10,12],textStyle:{color:'#fff',fontSize:12},formatter:ps=>{
+      const i=ps[0].dataIndex,c=counts[i],share=c/n;
+      return `<b>比值区间 ${edges[i].toFixed(3)} ~ ${edges[i+1].toFixed(3)}</b><br>${ps[0].marker}样本数 <b>${c}</b><br>占全部样本 <b>${pct(share,2)}</b>`;
+    }},
+    xAxis:{type:'category',data:labels,name:'比值区间起点',nameLocation:'middle',nameGap:38,nameTextStyle:{color:'#64748b',fontSize:11,fontWeight:700},axisLabel:{color:'#64748b',fontSize:10,interval:3,rotate:35},axisLine:{lineStyle:{color:'#cbd5e1'}},axisTick:{show:false}},
+    yAxis:{type:'value',name:'样本数',nameTextStyle:{color:'#94a3b8',fontSize:11},axisLabel:{color:'#64748b',fontSize:11},splitLine:{lineStyle:{color:'rgba(100,116,139,.12)'}}},
+    series:[{
+      type:'bar',barCategoryGap:'16%',
+      data:counts.map((v,i)=>({value:v,itemStyle:{color:i===curIdx?'rgba(220,38,38,.70)':'rgba(37,99,235,.58)',borderRadius:[4,4,0,0]}})),
+      markLine:{symbol:'none',silent:true,data:[
+        {xAxis:curIdx,lineStyle:{color:'#dc2626',width:2.2},label:{show:false}},
+        {xAxis:binIdx(st.mean),lineStyle:{color:'#7c3aed',width:1.5,type:'dashed'},label:{show:false}},
+        {xAxis:binIdx(st.med),lineStyle:{color:'#d97706',width:1.4,type:'dotted'},label:{show:false}}
+      ]}
+    }]
+  });
+}
 function table(st,w,t){const dist=(a,b)=>a/b-1;const momTag=(v,txt)=>`<span class="tag ${v>=0?'red':'green'}">${txt}</span>`;const html=[['历史最高',fmt(st.max.ratio),st.max.date,`距高点 ${sp(st.dd)}`,'red'],['历史最低',fmt(st.min.ratio),st.min.date,`距低点 ${sp(dist(st.last.ratio,st.min.ratio))}`,'green'],['历史均值 / 中位数',`${fmt(st.mean)} / ${fmt(st.med)}`,'全部样本',`均值偏离 ${sp(dist(st.last.ratio,st.mean))}`,'purple'],['近一年高低点',`${fmt(st.ymin.ratio,3)}–${fmt(st.ymax.ratio,3)}`,'近1年',`距年高 ${sp(dist(st.last.ratio,st.ymax.ratio))}`,'orange'],['MA20 / MA60',`${fmt(st.ma20,3)} / ${fmt(st.ma60,3)}`,'最新交易日',t.text,'blue'],['MA250',fmt(st.ma250,3),'约250个交易日',st.ma250?sp(dist(st.last.ratio,st.ma250)):'样本不足','slate'],['当前回撤 / 历史最大回撤',`${sp(st.dd)} / ${sp(st.maxDd)}`,'基于历史峰值','回撤用于衡量相对强弱回落幅度','red'],['20 / 60日动量',`${sp(st.d20)} / ${sp(st.d60)}`,'短中期',momTag(st.d20,'20日')+' '+momTag(st.d60,'60日'),'blue'],['1/3/5/10年滚动分位',`${pct(w.p1)} / ${pct(w.p3)} / ${pct(w.p5)} / ${pct(w.p10)}`,'完整滚动窗口','每个历史时点按当时过去N年计算；与下方所选区间分位口径不同','purple']];$('statsBody').innerHTML=html.map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td>${r[2]}</td><td><span class="tag ${r[4]}">${r[3]}</span></td></tr>`).join('');$('tableCount').textContent=rows.length.toLocaleString('zh-CN')+' 个交易日'}
 const DAY_MS=864e5;
 function presetStartValue(r){
@@ -283,10 +330,9 @@ function presetStartValue(r){
 }
 function setRangeActive(groupId,r){
   document.querySelectorAll(`#${groupId} [data-range]`).forEach(btn=>btn.classList.toggle('active',btn.dataset.range===r));
-  if(groupId==='rangeGroup'){
-    const custom=$('customRangeBtn');
-    if(custom)custom.style.display=r==='custom'?'inline-flex':'none';
-  }
+  const customId=groupId==='rangeGroup'?'customRangeBtn':'pctCustomRangeBtn';
+  const custom=$(customId);
+  if(custom)custom.style.display=r==='custom'?'inline-flex':'none';
 }
 function syncRangeButtons(){
   if(!rows.length)return;
@@ -309,13 +355,13 @@ function applyRatioRange(r){
   ratioChart.dispatchAction({type:'dataZoom',startValue,endValue});
 }
 function csv(){const body='date,ratio,percentile\n'+rows.map(d=>`${d.date},${d.ratio},${d.percentile}`).join('\n'),u=URL.createObjectURL(new Blob(['\ufeff'+body],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=`indicator_${rows.at(-1).date}.csv`;a.click();URL.revokeObjectURL(u)}
-async function load(){try{setStatus('正在读取数据…');const res=await fetch(DATA_URL,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!Array.isArray(data)||!data.length)throw Error('JSON为空');rows=data.filter(d=>d&&d.date&&Number.isFinite(+d.ratio)&&Number.isFinite(+d.percentile)).map(d=>({date:d.date,ratio:+d.ratio,percentile:+d.percentile})).sort((a,b)=>a.date.localeCompare(b.date));if(!rows.length)throw Error('无合法字段');const st=calc(rows),w={p1:rolling(rows,1),p3:rolling(rows,3),p5:rolling(rows,5),p10:rolling(rows,10)};activeWindows=w;const lastW={p1:w.p1.at(-1),p3:w.p3.at(-1),p5:w.p5.at(-1),p10:w.p10.at(-1)},t=trend(st);freshness(st);renderKpi(st,lastW);renderMatrix(st,lastW,t);summary(st,lastW,t);ratioRender(st);pctRender(w);updateRatioExtrema();renderPctRange('all');distRender(st);table(st,lastW,t);
-$('rangeGroup').onclick=e=>{const b=e.target.closest('.rangeBtn');if(!b||b.dataset.range==='custom')return;const r=b.dataset.range;ratioRange=r;if(linkCharts)renderPctRange(r);applyRatioRange(r)};
-$('pctRangeGroup').onclick=e=>{const b=e.target.closest('.rangeBtn');if(!b)return;const r=b.dataset.range;renderPctRange(r);if(linkCharts){ratioRange=r;applyRatioRange(r)}};
+async function load(){try{setStatus('正在读取数据…');const res=await fetch(DATA_URL,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!Array.isArray(data)||!data.length)throw Error('JSON为空');rows=data.filter(d=>d&&d.date&&Number.isFinite(+d.ratio)&&Number.isFinite(+d.percentile)).map(d=>({date:d.date,ratio:+d.ratio,percentile:+d.percentile})).sort((a,b)=>a.date.localeCompare(b.date));if(!rows.length)throw Error('无合法字段');const st=calc(rows),w={p1:rolling(rows,1),p3:rolling(rows,3),p5:rolling(rows,5),p10:rolling(rows,10)};activeWindows=w;const lastW={p1:w.p1.at(-1),p3:w.p3.at(-1),p5:w.p5.at(-1),p10:w.p10.at(-1)},t=trend(st);freshness(st);renderKpi(st,lastW);renderMatrix(st,lastW,t);summary(st,lastW,t);ratioRender(st);pctRender(w);updateRatioExtrema();updatePctAnalysis();distRender(st);table(st,lastW,t);
+$('rangeGroup').onclick=e=>{const b=e.target.closest('.rangeBtn');if(!b||b.dataset.range==='custom')return;applyRatioRange(b.dataset.range)};
+$('pctRangeGroup').onclick=e=>{const b=e.target.closest('.rangeBtn');if(!b||b.dataset.range==='custom')return;applyPctRange(b.dataset.range)};
 $('exportCsv').disabled=false;$('exportCsv').onclick=csv;setStatus(`已加载 ${rows.length} 条 · ${st.last.date}`)}catch(e){console.error(e);showError(`看板加载失败：${e.message}。请检查 data/indicator.json、Pages 部署与浏览器控制台。`);setStatus('加载失败',1)}}
 ratioChart.on('dataZoom',scheduleRatioExtrema);
 pctChart.on('dataZoom',()=>{
-  schedulePctVisualStats();
+  schedulePctAnalysis();
   syncViewport(pctChart,ratioChart);
 });
 $('pctResetBtn').onclick=resetPctZoom;
@@ -326,13 +372,15 @@ $('syncToggle').onclick=()=>{
   btn.setAttribute('aria-pressed',String(linkCharts));
   btn.textContent=linkCharts?'双图联动：开':'双图联动：关';
   if(linkCharts){
-    const r=ratioRange==='custom'?'all':ratioRange;
-    ratioRange=r;
-    renderPctRange(r);
-    applyRatioRange(r);
+    const[a,b]=visibleDomain(ratioChart);
+    pctRange='custom';
+    setRangeActive('pctRangeGroup','custom');
+    syncingViewport=true;
+    try{pctChart.dispatchAction({type:'dataZoom',startValue:a,endValue:b})}finally{setTimeout(()=>{syncingViewport=false},120)}
+    schedulePctAnalysis();
   }
 };
-addEventListener('resize',()=>{ratioChart.resize();pctChart.resize();distChart.resize();scheduleRatioExtrema();schedulePctVisualStats()});
+addEventListener('resize',()=>{ratioChart.resize();pctChart.resize();distChart.resize();scheduleRatioExtrema();schedulePctAnalysis()});
 load();
 </script>
 </body>
