@@ -30,13 +30,13 @@
  <article class="card kpi" style="--accent:#2563eb"><div class="kpiLabel">最新交易日 <span id="freshTag" class="tag blue">—</span></div><div id="lastDate" class="kpiValue">—</div><div id="dailyChange" class="kpiSub">等待数据</div></article>
  <article class="card kpi" style="--accent:#7c3aed"><div class="kpiLabel">最新比值</div><div id="lastRatio" class="kpiValue purple">—</div><div id="momentum20" class="kpiSub">20交易日：—</div></article>
  <article class="card kpi" style="--accent:#059669"><div class="kpiLabel">全历史分位</div><div id="allPct" class="kpiValue">—</div><div id="zoneLine" class="kpiSub">—</div><div class="meter"><span id="allMeter" class="meterMarker"></span></div></article>
- <article class="card kpi" style="--accent:#d97706"><div class="kpiLabel">近5年分位</div><div id="pct5y" class="kpiValue warn">—</div><div id="pct5ySub" class="kpiSub">完整窗口计算</div><div class="meter"><span id="m5Meter" class="meterMarker"></span></div></article>
- <article class="card kpi" style="--accent:#475569"><div class="kpiLabel">近10年分位</div><div id="pct10y" class="kpiValue slate">—</div><div id="pct10ySub" class="kpiSub">完整窗口计算</div><div class="meter"><span id="m10Meter" class="meterMarker"></span></div></article>
+ <article class="card kpi" style="--accent:#d97706"><div class="kpiLabel">近5年滚动分位</div><div id="pct5y" class="kpiValue warn">—</div><div id="pct5ySub" class="kpiSub">完整窗口计算</div><div class="meter"><span id="m5Meter" class="meterMarker"></span></div></article>
+ <article class="card kpi" style="--accent:#475569"><div class="kpiLabel">近10年滚动分位</div><div id="pct10y" class="kpiValue slate">—</div><div id="pct10ySub" class="kpiSub">完整窗口计算</div><div class="meter"><span id="m10Meter" class="meterMarker"></span></div></article>
 </section>
 
 <section class="matrixGrid">
- <article class="card matrix"><div class="matrixTitle">长期位置 <span class="tag blue">10Y / All</span></div><div class="metricRow"><span class="metricName">全历史分位</span><span id="mAll" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">近10年分位</span><span id="m10" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">历史均值距离</span><span id="mMeanDist" class="metricVal">—</span></div></article>
- <article class="card matrix"><div class="matrixTitle">中短期位置 <span class="tag orange">1Y / 3Y / 5Y</span></div><div class="metricRow"><span class="metricName">近1年分位</span><span id="m1" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">近3年分位</span><span id="m3" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">近5年分位</span><span id="m5" class="metricVal">—</span></div></article>
+ <article class="card matrix"><div class="matrixTitle">长期滚动位置 <span class="tag blue">10Y / All</span></div><div class="metricRow"><span class="metricName">全历史分位</span><span id="mAll" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">近10年分位</span><span id="m10" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">历史均值距离</span><span id="mMeanDist" class="metricVal">—</span></div></article>
+ <article class="card matrix"><div class="matrixTitle">中短期滚动位置 <span class="tag orange">1Y / 3Y / 5Y</span></div><div class="metricRow"><span class="metricName">近1年分位</span><span id="m1" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">近3年分位</span><span id="m3" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">近5年分位</span><span id="m5" class="metricVal">—</span></div></article>
  <article class="card matrix"><div class="matrixTitle">动量与趋势 <span class="tag purple">Momentum</span></div><div class="metricRow"><span class="metricName">20 / 60日涨跌</span><span id="mMom" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">均线结构</span><span id="mMa" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">距250日均线</span><span id="mMa250" class="metricVal">—</span></div></article>
  <article class="card matrix"><div class="matrixTitle">回撤与极值 <span class="tag red">Risk</span></div><div class="metricRow"><span class="metricName">距历史高点</span><span id="mDd" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">历史最大回撤</span><span id="mMaxDd" class="metricVal">—</span></div><div class="metricRow"><span class="metricName">近一年区间</span><span id="mYearRange" class="metricVal">—</span></div></article>
 </section>
@@ -48,17 +48,22 @@
 </section>
 
 <section class="card chartCard">
- <div class="chartHead"><div><div id="pctTitle" class="chartTitle">当前区间百分位</div><div class="chartDesc">按比值图当前可见区间内的全部比值实时排名；95%以上为高分位区，10%以下为低分位区，50%为中位数参考线。</div></div></div>
+ <div class="chartHead">
+  <div><div id="pctTitle" class="chartTitle">当前区间百分位</div><div class="chartDesc">按比值图所选统计区间内的全部比值实时排名；95%为高分位线，10%为低分位线，50%为中位数。百分位图可单独滚轮缩放观察细节，该缩放只改变视图，不改变统计样本。</div></div>
+  <div class="chartActions">
+   <div class="rangeGroup">
+    <button id="pctResetBtn" class="rangeBtn" type="button">重置百分位视图</button>
+    <button id="syncToggle" class="syncBtn" type="button" aria-pressed="true">视图联动：开</button>
+   </div>
+  </div>
+ </div>
  <div class="rangeStats" id="pctRangeStats" aria-live="polite"></div>
  <div id="pctChart" class="chart mid"></div>
 </section>
 
-<section class="splitGrid">
- <article class="card chartCard" style="margin-bottom:0"><div class="chartTitle">历史比值分布</div><div class="chartDesc">当前比值在全部样本频数中的位置。</div><div id="distChart" class="chart mid"></div></article>
- <article class="card tableCard" style="margin-bottom:0">
-  <div class="tableHead"><div class="tableTitle">当前区间分位阈值对应比值</div><span class="tag slate">10 / 50 / 95%</span></div>
-  <div class="tableWrap"><table><thead><tr><th>统计区间</th><th class="num">10%线</th><th class="num">50%线</th><th class="num">95%线</th><th class="num">区间末端分位</th></tr></thead><tbody id="windowBody"></tbody></table></div>
- </article>
+<section class="card chartCard">
+ <div class="chartHead"><div><div class="chartTitle">历史比值分布</div><div class="chartDesc">基于全部历史样本绘制，观察当前比值在长期频数分布中的位置。</div></div></div>
+ <div id="distChart" class="chart mid"></div>
 </section>
 
 <section class="card tableCard" style="margin-top:14px">
@@ -70,7 +75,7 @@
 <script>
 const DATA_URL='./data/indicator.json';
 const ratioChart=echarts.init(document.getElementById('ratioChart')),pctChart=echarts.init(document.getElementById('pctChart')),distChart=echarts.init(document.getElementById('distChart'));
-let rows=[],activeWindows=null,ratioRaf=0,pctRaf=0;const $=id=>document.getElementById(id);
+let rows=[],activeWindows=null,ratioRaf=0,pctRaf=0,pctVisualRaf=0,pctSync=true,pctCache=null,pctZoom={start:0,end:100},pctZoomDirty=false;const $=id=>document.getElementById(id);
 function setStatus(t,e=0){const x=$('status');x.textContent=t;x.classList.toggle('error',e)}
 function showError(m){$('errorBox').classList.add('show');$('errorBox').innerHTML=m;setStatus('加载失败',1)}
 function fmt(n,d=4){return n==null||Number.isNaN(+n)?'—':(+n).toFixed(d)}
@@ -105,7 +110,7 @@ function freshness(st){const lag=Math.floor((Date.now()-pd(st.last.date))/864e5)
 function trend(st){const c=st.last.ratio;if(st.ma250==null)return{text:'长期样本不足',cls:'slate',long:'—'};const bull=c>st.ma20&&c>st.ma60&&st.ma20>st.ma60&&st.ma60>st.ma250,bear=c<st.ma20&&c<st.ma60&&st.ma20<st.ma60&&st.ma60<st.ma250;let text='均线分化',cls='orange';if(bull){text='多头排列';cls='red'}if(bear){text='空头排列';cls='green'}const long=c>st.ma250?'年线上方':'年线下方';return{text,cls,long}}
 function renderKpi(st,w){$('lastDate').textContent=st.last.date;$('lastRatio').textContent=fmt(st.last.ratio);$('allPct').textContent=pct(st.last.percentile);$('pct5y').textContent=pct(w.p5);$('pct10y').textContent=pct(w.p10);const z=zone(st.last.percentile);$('zoneLine').innerHTML=`<span class="tag ${z.cls}">${z.text}</span>`;$('pct5ySub').textContent=w.p5==null?'需完整5年窗口':'近5年平均排名分位';$('pct10ySub').textContent=w.p10==null?'需完整10年窗口':'近10年平均排名分位';const dc=$('dailyChange');dc.className='kpiSub '+(st.d1>=0?'up':'down');dc.innerHTML=`${st.d1>=0?'▲':'▼'} ${fmt(Math.abs(st.last.ratio-st.prev.ratio))}（${sp(st.d1)}）较上一交易日`;const m20=$('momentum20');m20.className='kpiSub '+(st.d20>=0?'up':'down');m20.textContent='20交易日：'+sp(st.d20);meter('allMeter',st.last.percentile);meter('m5Meter',w.p5);meter('m10Meter',w.p10)}
 function renderMatrix(st,w,t){const distMean=st.last.ratio/st.mean-1,dist250=st.ma250?st.last.ratio/st.ma250-1:null;$('mAll').innerHTML=pct(st.last.percentile);$('m10').innerHTML=`<span class="${w.p10!=null&&w.p10<.35?'down':w.p10>.65?'up':''}">${pct(w.p10)}</span>`;$('mMeanDist').innerHTML=`<span class="${distMean>=0?'up':'down'}">${sp(distMean)}</span>`;$('m1').textContent=pct(w.p1);$('m3').textContent=pct(w.p3);$('m5').textContent=pct(w.p5);$('mMom').innerHTML=`<span class="${st.d20>=0?'up':'down'}">${sp(st.d20)}</span> / <span class="${st.d60>=0?'up':'down'}">${sp(st.d60)}</span>`;$('mMa').innerHTML=`<span class="tag ${t.cls}">${t.text}</span>`;$('mMa250').innerHTML=dist250==null?'—':`<span class="${dist250>=0?'up':'down'}">${sp(dist250)}</span>`;$('mDd').innerHTML=`<span class="down">${sp(st.dd)}</span>`;$('mMaxDd').innerHTML=`<span class="down">${sp(st.maxDd)}</span>`;$('mYearRange').textContent=`${fmt(st.ymin.ratio,3)}–${fmt(st.ymax.ratio,3)}`}
-function summary(st,w,t){const z=zone(st.last.percentile),z5=zone(w.p5),z10=zone(w.p10);const momWeak=st.d20<0&&st.d60<0,momStrong=st.d20>0&&st.d60>0;let txt=`当前比值为 <b>${fmt(st.last.ratio)}</b>，全历史分位 <b>${pct(st.last.percentile)}</b>，处于<b>${z.text}</b>；近5年、近10年分位分别为 <b>${pct(w.p5)}</b>、<b>${pct(w.p10)}</b>。`;txt+=momWeak?' 20/60日动量均为负，短期相对强弱仍偏弱。':momStrong?' 20/60日动量均为正，短期相对强弱偏强。':' 短中期动量方向不完全一致。';txt+=` 均线结构为<b>${t.text}</b>，当前位于${t.long}；距历史高点 ${sp(st.dd)}，距250日均线 ${st.ma250?sp(st.last.ratio/st.ma250-1):'—'}。`;$('interpretation').innerHTML=txt;const chips=[[z.text,z.cls],['5Y '+pct(w.p5),z5.cls],[w.p10==null?'10Y 样本不足':'10Y '+pct(w.p10),z10.cls],[momWeak?'动量偏弱':momStrong?'动量偏强':'动量分化',momWeak?'green':momStrong?'red':'orange'],[t.text,t.cls],[`回撤 ${sp(st.dd)}`,'slate']];$('chipRow').innerHTML=chips.map(c=>`<span class="chip ${c[1]}">${c[0]}</span>`).join('')}
+function summary(st,w,t){const z=zone(st.last.percentile),z5=zone(w.p5),z10=zone(w.p10);const momWeak=st.d20<0&&st.d60<0,momStrong=st.d20>0&&st.d60>0;let txt=`当前比值为 <b>${fmt(st.last.ratio)}</b>，全历史分位 <b>${pct(st.last.percentile)}</b>，处于<b>${z.text}</b>；近5年、近10年滚动分位分别为 <b>${pct(w.p5)}</b>、<b>${pct(w.p10)}</b>。`;txt+=momWeak?' 20/60日动量均为负，短期相对强弱仍偏弱。':momStrong?' 20/60日动量均为正，短期相对强弱偏强。':' 短中期动量方向不完全一致。';txt+=` 均线结构为<b>${t.text}</b>，当前位于${t.long}；距历史高点 ${sp(st.dd)}，距250日均线 ${st.ma250?sp(st.last.ratio/st.ma250-1):'—'}。`;$('interpretation').innerHTML=txt;const chips=[[z.text,z.cls],['5Y '+pct(w.p5),z5.cls],[w.p10==null?'10Y 样本不足':'10Y '+pct(w.p10),z10.cls],[momWeak?'动量偏弱':momStrong?'动量偏强':'动量分化',momWeak?'green':momStrong?'red':'orange'],[t.text,t.cls],[`回撤 ${sp(st.dd)}`,'slate']];$('chipRow').innerHTML=chips.map(c=>`<span class="chip ${c[1]}">${c[0]}</span>`).join('')}
 function formatAxisTime(value){
   const d=new Date(value),p=n=>String(n).padStart(2,'0');
   if(d.getHours()||d.getMinutes())return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
@@ -146,9 +151,9 @@ function visibleRows(chart){
   const[a,b]=visibleDomain(chart);
   return rows.filter(d=>{const t=pd(d.date).getTime();return t>=a&&t<=b});
 }
-function rangeStatsHTML(view,hi,lo,formatValue,showName){
+function rangeStatsHTML(view,hi,lo,formatValue,showName,customLabel){
   if(!view.length||!hi||!lo)return'<span class="rsLabel">当前视图暂无数据</span>';
-  const range=view.length===rows.length?`全部区间 · ${view[0].date} 至 ${view.at(-1).date}`:`缩放区间 · ${view[0].date} 至 ${view.at(-1).date}`;
+  const range=customLabel||(view.length===rows.length?`全部区间 · ${view[0].date} 至 ${view.at(-1).date}`:`缩放区间 · ${view[0].date} 至 ${view.at(-1).date}`);
   const item=(cls,label,o)=>`<span class="rsItem ${cls}">${label}<b>${formatValue(o.value)}</b>${showName&&o.name?`<em>${o.name}</em>`:''}<i>${o.date}</i></span>`;
   return`<span class="rsLabel">${range}</span>${item('hi','最高',hi)}${item('lo','最低',lo)}`;
 }
@@ -187,49 +192,77 @@ function derivedWindowPercentiles(view){
   const sorted=view.map(d=>d.ratio).sort((a,b)=>a-b);
   return view.map(d=>({date:d.date,value:avgRank(sorted,d.ratio)}));
 }
-function updateThresholdTable(view,points){
-  if(!view.length||!points.length)return;
-  const vals=view.map(d=>d.ratio);
-  const current=points.at(-1).value;
-  const cls=current>=.95?'red':current<=.1?'green':'orange';
-  const label=current>=.95?'高位':current<=.1?'低位':'中位附近';
-  $('windowBody').innerHTML=`<tr>
-    <td><b>${view[0].date} 至 ${view.at(-1).date}</b></td>
-    <td class="num">${fmt(quantile(vals,.1),3)}</td>
-    <td class="num">${fmt(quantile(vals,.5),3)}</td>
-    <td class="num">${fmt(quantile(vals,.95),3)}</td>
-    <td class="num"><span class="tag ${cls}">${pct(current)} · ${label}</span></td>
-  </tr>`;
+function pctMarkLineData(q){
+  return [
+    {yAxis:.95,name:'95%',lineStyle:{color:'rgba(220,38,38,.82)',type:'dashed',width:1.45},label:{position:'insideEndTop',color:'#dc2626',formatter:`高分位线 95% · 比值 ${fmt(q.q95,3)}`}},
+    {yAxis:.5,name:'50%',lineStyle:{color:'rgba(217,119,6,.72)',type:'dashed',width:1.25},label:{position:'insideEndTop',color:'#b45309',formatter:`中位数 50% · 比值 ${fmt(q.q50,3)}`}},
+    {yAxis:.1,name:'10%',lineStyle:{color:'rgba(37,99,235,.82)',type:'dashed',width:1.45},label:{position:'insideEndTop',color:'#1d4ed8',formatter:`低分位线 10% · 比值 ${fmt(q.q10,3)}`}}
+  ];
+}
+function getPctZoom(){
+  const dz=(((pctChart?.getOption?.()||{}).dataZoom)||[]).find(z=>Number.isFinite(+z.start)&&Number.isFinite(+z.end));
+  return dz?{start:+dz.start,end:+dz.end}:null;
+}
+function pctExtrema(points){
+  if(!points.length)return null;
+  let hi=points[0],lo=points[0];
+  points.forEach(p=>{if(p.value>hi.value)hi=p;if(p.value<lo.value)lo=p});
+  return {hi,lo};
+}
+function updatePctVisualStats(){
+  if(!pctCache)return;
+  const {points,start,end}=pctCache;
+  const z=getPctZoom()||pctZoom;
+  const a=start+(end-start)*z.start/100,b=start+(end-start)*z.end/100;
+  const visible=points.filter(p=>{const t=pd(p.date).getTime();return t>=a-864e5&&t<=b+864e5});
+  const use=visible.length?visible:points;
+  const ex=pctExtrema(use);
+  if(!ex)return;
+  const zoomed=z.start>.05||z.end<99.95;
+  const label=`${zoomed?'放大视图':'统计区间'} · ${use[0].date} 至 ${use.at(-1).date}`;
+  $('pctRangeStats').innerHTML=rangeStatsHTML(use,ex.hi,ex.lo,pct,false,label);
+  pctChart.setOption({series:[{markPoint:{data:extremeMarkPoints(ex.hi,ex.lo,pct,false,pctChart)}}]});
+}
+function resetPctZoom(){
+  pctZoomDirty=false;
+  pctZoom={start:0,end:100};
+  pctChart.dispatchAction({type:'dataZoom',start:0,end:100});
+  updatePctVisualStats();
 }
 function updatePctFromView(){
   if(!rows.length)return;
   const view=visibleRows(ratioChart);
   if(view.length<2){
+    pctCache=null;
     $('pctRangeStats').innerHTML='<span class="rsLabel">当前区间样本不足</span>';
     return;
   }
   const points=derivedWindowPercentiles(view);
-  let hi=points[0],lo=points[0];
-  points.forEach(p=>{if(p.value>hi.value)hi=p;if(p.value<lo.value)lo=p});
-  $('pctRangeStats').innerHTML=rangeStatsHTML(view,hi,lo,pct,false);
+  const vals=view.map(d=>d.ratio);
+  const q={q10:quantile(vals,.1),q50:quantile(vals,.5),q95:quantile(vals,.95)};
   const start=pd(view[0].date).getTime(),end=pd(view.at(-1).date).getTime();
   const tick=tickIntervalForSpan(end-start,pctChart.getWidth()||1200);
+  const shouldReset=pctSync||!pctZoomDirty;
+  if(shouldReset){pctZoom={start:0,end:100};pctZoomDirty=false}
+  pctCache={view,points,byDate:new Map(view.map(d=>[d.date,d])),start,end,...q};
   pctChart.setOption({
     xAxis:{min:start,max:end,minInterval:tick*.55,maxInterval:tick},
+    dataZoom:[{start:pctZoom.start,end:pctZoom.end}],
     series:[{
       data:points.map(p=>[p.date,p.value]),
-      markPoint:{data:extremeMarkPoints(hi,lo,pct,false,pctChart)}
+      markLine:{data:pctMarkLineData(q)},
+      markPoint:{data:[]}
     }]
   });
-  updateThresholdTable(view,points);
+  requestAnimationFrame(updatePctVisualStats);
 }
-function updatePctExtrema(){updatePctFromView()}
-function scheduleRatioExtrema(){cancelAnimationFrame(ratioRaf);ratioRaf=requestAnimationFrame(updateRatioExtrema)}
 function schedulePctExtrema(){cancelAnimationFrame(pctRaf);pctRaf=requestAnimationFrame(updatePctFromView)}
+function schedulePctVisualStats(){cancelAnimationFrame(pctVisualRaf);pctVisualRaf=requestAnimationFrame(updatePctVisualStats)}
+function scheduleRatioExtrema(){cancelAnimationFrame(ratioRaf);ratioRaf=requestAnimationFrame(updateRatioExtrema)}
 function ratioRender(st){const vals=rows.map(x=>x.ratio),ma20=vals.map((_,i)=>{const v=ma(vals,20,i);return v==null?null:[rows[i].date,v]}),ma60=vals.map((_,i)=>{const v=ma(vals,60,i);return v==null?null:[rows[i].date,v]}),ma250=vals.map((_,i)=>{const v=ma(vals,250,i);return v==null?null:[rows[i].date,v]});ratioChart.setOption({animationDuration:450,color:['#1d4ed8','#f59e0b','#7c3aed','#64748b'],legend:{top:0,right:8,icon:'roundRect',itemWidth:15,itemHeight:4,textStyle:{color:'#475569',fontWeight:700},data:['比值','MA20','MA60','MA250']},grid:{left:64,right:32,top:64,bottom:76},tooltip:{...tip(),formatter:p=>{const date=p[0]?.value?.[0]||p[0]?.axisValue;let h=`<b>${date}</b>`;p.forEach(x=>{if(x.value&&x.value[1]!=null)h+=`<br>${x.marker}${x.seriesName} <b>${fmt(x.value[1])}</b>`});return h}},xAxis:axis(ratioChart),yAxis:{type:'value',scale:true,axisLabel:{color:'#64748b'},splitLine:{lineStyle:{color:'rgba(100,116,139,.12)'}}},dataZoom:[{type:'inside'},{type:'slider',height:24,bottom:26,backgroundColor:'#f8fafc',fillerColor:'rgba(37,99,235,.13)',handleStyle:{color:'#2563eb'},textStyle:{color:'#64748b',fontSize:10}}],series:[{name:'比值',type:'line',data:rows.map(d=>[d.date,d.ratio]),smooth:.16,symbol:'none',lineStyle:{width:2.4},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(37,99,235,.20)'},{offset:1,color:'rgba(37,99,235,0)'}])},markLine:{symbol:'none',silent:true,label:{position:'insideStartTop',fontWeight:850,fontSize:11,textBorderColor:'rgba(255,255,255,.92)',textBorderWidth:3},data:[{yAxis:.7,lineStyle:{color:'rgba(220,38,38,.78)',type:'dashed',width:1.35},label:{color:'#dc2626',formatter:'高估提示 0.700'}},{yAxis:st.mean,lineStyle:{color:'#7c3aed',type:'dashed',width:1.25},label:{color:'#6d28d9',formatter:`均值 ${fmt(st.mean)}`}},{yAxis:.3,lineStyle:{color:'rgba(5,150,105,.82)',type:'dashed',width:1.35},label:{color:'#047857',formatter:'低估提示 0.300'}}]},markPoint:{symbol:'circle',symbolSize:9,label:{show:true,position:'top',fontSize:10,fontWeight:850,color:'#fff',padding:[4,7],borderRadius:7,formatter:p=>`${Number(p.value[1]).toFixed(3)} · ${p.value[0].slice(0,7)}`},data:[{coord:[st.max.date,st.max.ratio],value:[st.max.date,st.max.ratio],itemStyle:{color:'#dc2626',borderColor:'#fff',borderWidth:2},label:{backgroundColor:'#dc2626',offset:[0,8]}},{coord:[st.min.date,st.min.ratio],value:[st.min.date,st.min.ratio],itemStyle:{color:'#059669',borderColor:'#fff',borderWidth:2},label:{backgroundColor:'#059669',offset:[0,-8]}}]}},{name:'MA20',type:'line',data:ma20,smooth:true,symbol:'none',lineStyle:{width:1.25,opacity:.85}},{name:'MA60',type:'line',data:ma60,smooth:true,symbol:'none',lineStyle:{width:1.25,opacity:.85}},{name:'MA250',type:'line',data:ma250,smooth:true,symbol:'none',lineStyle:{width:1.4,type:'dashed',opacity:.9}}]})}
-function pctRender(){pctChart.setOption({animationDuration:450,grid:{left:64,right:32,top:34,bottom:42},tooltip:{...tip(),formatter:p=>{const x=p[0];return x&&x.value?`<b>${x.value[0]}</b><br>${x.marker}区间百分位 <b>${pct(x.value[1])}</b>`:''}},xAxis:axis(pctChart),yAxis:{type:'value',min:0,max:1,interval:.2,axisLabel:{color:'#64748b',formatter:v=>Math.round(v*100)+'%'},splitLine:{lineStyle:{color:'rgba(100,116,139,.12)'}}},series:[{name:'区间内百分位',type:'line',data:[],smooth:.16,symbol:'none',lineStyle:{width:2.5,color:'#047857'},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(5,150,105,.18)'},{offset:1,color:'rgba(5,150,105,0)'}])},markArea:{silent:true,data:[[{yAxis:0,itemStyle:{color:'rgba(37,99,235,.055)'}},{yAxis:.1}],[{yAxis:.95,itemStyle:{color:'rgba(220,38,38,.055)'}},{yAxis:1}]]},markLine:{symbol:'none',silent:true,label:{position:'insideStartTop',fontWeight:850,fontSize:11,textBorderColor:'rgba(255,255,255,.92)',textBorderWidth:3},data:[{yAxis:.95,name:'95%',lineStyle:{color:'rgba(220,38,38,.78)',type:'dashed',width:1.35},label:{color:'#dc2626',formatter:'高估线 95%'}},{yAxis:.5,name:'50%',lineStyle:{color:'rgba(217,119,6,.68)',type:'dashed',width:1.2},label:{color:'#b45309',formatter:'中位数 50%'}},{yAxis:.1,name:'10%',lineStyle:{color:'rgba(37,99,235,.78)',type:'dashed',width:1.35},label:{color:'#1d4ed8',formatter:'低估线 10%'}}]},markPoint:{symbol:'circle',symbolSize:8,data:[],label:{fontSize:10,fontWeight:850,color:'#fff',padding:[4,7],borderRadius:7}}}]})}
+function pctRender(){pctChart.setOption({animationDuration:450,grid:{left:64,right:32,top:34,bottom:58},tooltip:{...tip(),formatter:p=>{const x=p[0];if(!x||!x.value)return'';const d=pctCache?.byDate?.get(x.value[0]);return `<b>${x.value[0]}</b><br>${x.marker}区间百分位 <b>${pct(x.value[1])}</b>${d?`<br>对应比值 <b>${fmt(d.ratio,4)}</b>`:''}`}},xAxis:axis(pctChart),yAxis:{type:'value',min:0,max:1,interval:.2,axisLabel:{color:'#64748b',formatter:v=>Math.round(v*100)+'%'},splitLine:{lineStyle:{color:'rgba(100,116,139,.12)'}}},dataZoom:[{type:'inside',zoomOnMouseWheel:true,moveOnMouseMove:true,moveOnMouseWheel:false},{type:'slider',height:20,bottom:18,backgroundColor:'#f8fafc',fillerColor:'rgba(4,120,87,.13)',handleStyle:{color:'#047857'},textStyle:{color:'#64748b',fontSize:10}}],series:[{name:'区间内百分位',type:'line',data:[],smooth:.16,symbol:'none',lineStyle:{width:2.5,color:'#047857'},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(5,150,105,.18)'},{offset:1,color:'rgba(5,150,105,0)'}])},markArea:{silent:true,data:[[{yAxis:0,itemStyle:{color:'rgba(37,99,235,.055)'}},{yAxis:.1}],[{yAxis:.95,itemStyle:{color:'rgba(220,38,38,.055)'}},{yAxis:1}]]},markLine:{symbol:'none',silent:true,label:{position:'insideStartTop',fontWeight:850,fontSize:11,textBorderColor:'rgba(255,255,255,.92)',textBorderWidth:3},data:[{yAxis:.95,name:'95%',lineStyle:{color:'rgba(220,38,38,.78)',type:'dashed',width:1.35},label:{color:'#dc2626',formatter:'高估线 95%'}},{yAxis:.5,name:'50%',lineStyle:{color:'rgba(217,119,6,.68)',type:'dashed',width:1.2},label:{color:'#b45309',formatter:'中位数 50%'}},{yAxis:.1,name:'10%',lineStyle:{color:'rgba(37,99,235,.78)',type:'dashed',width:1.35},label:{color:'#1d4ed8',formatter:'低估线 10%'}}]},markPoint:{symbol:'circle',symbolSize:8,data:[],label:{fontSize:10,fontWeight:850,color:'#fff',padding:[4,7],borderRadius:7}}}]})}
 function distRender(st){const vals=rows.map(x=>x.ratio),min=Math.min(...vals),max=Math.max(...vals),bins=18,step=(max-min)/bins,counts=Array(bins).fill(0),labels=[];vals.forEach(v=>{let idx=Math.min(bins-1,Math.floor((v-min)/step));counts[idx]++});for(let i=0;i<bins;i++)labels.push((min+i*step).toFixed(2));const curIdx=Math.min(bins-1,Math.floor((st.last.ratio-min)/step));distChart.setOption({animationDuration:450,grid:{left:54,right:20,top:28,bottom:58},tooltip:{trigger:'axis',backgroundColor:'rgba(15,23,42,.95)',borderWidth:0,textStyle:{color:'#fff'},formatter:p=>`区间起点 ${p[0].axisValue}<br>样本数：<b>${p[0].data}</b>`},xAxis:{type:'category',data:labels,axisLabel:{color:'#64748b',fontSize:10,interval:3,rotate:35},axisLine:{lineStyle:{color:'#cbd5e1'}},axisTick:{show:false}},yAxis:{type:'value',axisLabel:{color:'#64748b',fontSize:11},splitLine:{lineStyle:{color:'rgba(100,116,139,.12)'}}},series:[{type:'bar',data:counts,barCategoryGap:'18%',itemStyle:{color:'rgba(37,99,235,.58)',borderRadius:[4,4,0,0]},markLine:{symbol:'none',label:{formatter:`当前 ${fmt(st.last.ratio,3)}`,color:'#dc2626',fontWeight:850,position:'insideEndTop'},lineStyle:{color:'#dc2626',width:2},data:[{xAxis:curIdx}]}}]})}
-function table(st,w,t){const dist=(a,b)=>a/b-1;const momTag=(v,txt)=>`<span class="tag ${v>=0?'red':'green'}">${txt}</span>`;const html=[['历史最高',fmt(st.max.ratio),st.max.date,`距高点 ${sp(st.dd)}`,'red'],['历史最低',fmt(st.min.ratio),st.min.date,`距低点 ${sp(dist(st.last.ratio,st.min.ratio))}`,'green'],['历史均值 / 中位数',`${fmt(st.mean)} / ${fmt(st.med)}`,'全部样本',`均值偏离 ${sp(dist(st.last.ratio,st.mean))}`,'purple'],['近一年高低点',`${fmt(st.ymin.ratio,3)}–${fmt(st.ymax.ratio,3)}`,'近1年',`距年高 ${sp(dist(st.last.ratio,st.ymax.ratio))}`,'orange'],['MA20 / MA60',`${fmt(st.ma20,3)} / ${fmt(st.ma60,3)}`,'最新交易日',t.text,'blue'],['MA250',fmt(st.ma250,3),'约250个交易日',st.ma250?sp(dist(st.last.ratio,st.ma250)):'样本不足','slate'],['当前回撤 / 历史最大回撤',`${sp(st.dd)} / ${sp(st.maxDd)}`,'基于历史峰值','回撤用于衡量相对强弱回落幅度','red'],['20 / 60日动量',`${sp(st.d20)} / ${sp(st.d60)}`,'短中期',momTag(st.d20,'20日')+' '+momTag(st.d60,'60日'),'blue'],['1/3/5/10年分位',`${pct(w.p1)} / ${pct(w.p3)} / ${pct(w.p5)} / ${pct(w.p10)}`,'完整滚动窗口','窗口越短越反映近期相对强弱','purple']];$('statsBody').innerHTML=html.map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td>${r[2]}</td><td><span class="tag ${r[4]}">${r[3]}</span></td></tr>`).join('');$('tableCount').textContent=rows.length.toLocaleString('zh-CN')+' 个交易日'}
+function table(st,w,t){const dist=(a,b)=>a/b-1;const momTag=(v,txt)=>`<span class="tag ${v>=0?'red':'green'}">${txt}</span>`;const html=[['历史最高',fmt(st.max.ratio),st.max.date,`距高点 ${sp(st.dd)}`,'red'],['历史最低',fmt(st.min.ratio),st.min.date,`距低点 ${sp(dist(st.last.ratio,st.min.ratio))}`,'green'],['历史均值 / 中位数',`${fmt(st.mean)} / ${fmt(st.med)}`,'全部样本',`均值偏离 ${sp(dist(st.last.ratio,st.mean))}`,'purple'],['近一年高低点',`${fmt(st.ymin.ratio,3)}–${fmt(st.ymax.ratio,3)}`,'近1年',`距年高 ${sp(dist(st.last.ratio,st.ymax.ratio))}`,'orange'],['MA20 / MA60',`${fmt(st.ma20,3)} / ${fmt(st.ma60,3)}`,'最新交易日',t.text,'blue'],['MA250',fmt(st.ma250,3),'约250个交易日',st.ma250?sp(dist(st.last.ratio,st.ma250)):'样本不足','slate'],['当前回撤 / 历史最大回撤',`${sp(st.dd)} / ${sp(st.maxDd)}`,'基于历史峰值','回撤用于衡量相对强弱回落幅度','red'],['20 / 60日动量',`${sp(st.d20)} / ${sp(st.d60)}`,'短中期',momTag(st.d20,'20日')+' '+momTag(st.d60,'60日'),'blue'],['1/3/5/10年滚动分位',`${pct(w.p1)} / ${pct(w.p3)} / ${pct(w.p5)} / ${pct(w.p10)}`,'完整滚动窗口','每个历史时点按当时过去N年计算；与下方所选区间分位口径不同','purple']];$('statsBody').innerHTML=html.map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td>${r[2]}</td><td><span class="tag ${r[4]}">${r[3]}</span></td></tr>`).join('');$('tableCount').textContent=rows.length.toLocaleString('zh-CN')+' 个交易日'}
 const DAY_MS=864e5;
 function presetStartValue(r){
   if(r==='all')return pd(rows[0].date).getTime();
@@ -259,10 +292,29 @@ function applyRange(r){
   setRangeActive(r);
 }
 function csv(){const body='date,ratio,percentile\n'+rows.map(d=>`${d.date},${d.ratio},${d.percentile}`).join('\n'),u=URL.createObjectURL(new Blob(['\ufeff'+body],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=`indicator_${rows.at(-1).date}.csv`;a.click();URL.revokeObjectURL(u)}
-async function load(){try{setStatus('正在读取数据…');const res=await fetch(DATA_URL,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!Array.isArray(data)||!data.length)throw Error('JSON为空');rows=data.filter(d=>d&&d.date&&Number.isFinite(+d.ratio)&&Number.isFinite(+d.percentile)).map(d=>({date:d.date,ratio:+d.ratio,percentile:+d.percentile})).sort((a,b)=>a.date.localeCompare(b.date));if(!rows.length)throw Error('无合法字段');const st=calc(rows),w={p1:rolling(rows,1),p3:rolling(rows,3),p5:rolling(rows,5),p10:rolling(rows,10)};activeWindows=w;const lastW={p1:w.p1.at(-1),p3:w.p3.at(-1),p5:w.p5.at(-1),p10:w.p10.at(-1)},t=trend(st);freshness(st);renderKpi(st,lastW);renderMatrix(st,lastW,t);summary(st,lastW,t);ratioRender(st);pctRender(w);updateRatioExtrema();updatePctExtrema();distRender(st);table(st,lastW,t);$('rangeGroup').onclick=e=>{const b=e.target.closest('.rangeBtn');if(!b||b.dataset.range==='custom')return;applyRange(b.dataset.range)};$('exportCsv').disabled=false;$('exportCsv').onclick=csv;setStatus(`已加载 ${rows.length} 条 · ${st.last.date}`)}catch(e){console.error(e);showError(`看板加载失败：${e.message}。请检查 data/indicator.json、Pages 部署与浏览器控制台。`);setStatus('加载失败',1)}}
+async function load(){try{setStatus('正在读取数据…');const res=await fetch(DATA_URL,{cache:'no-cache'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!Array.isArray(data)||!data.length)throw Error('JSON为空');rows=data.filter(d=>d&&d.date&&Number.isFinite(+d.ratio)&&Number.isFinite(+d.percentile)).map(d=>({date:d.date,ratio:+d.ratio,percentile:+d.percentile})).sort((a,b)=>a.date.localeCompare(b.date));if(!rows.length)throw Error('无合法字段');const st=calc(rows),w={p1:rolling(rows,1),p3:rolling(rows,3),p5:rolling(rows,5),p10:rolling(rows,10)};activeWindows=w;const lastW={p1:w.p1.at(-1),p3:w.p3.at(-1),p5:w.p5.at(-1),p10:w.p10.at(-1)},t=trend(st);freshness(st);renderKpi(st,lastW);renderMatrix(st,lastW,t);summary(st,lastW,t);ratioRender(st);pctRender(w);updateRatioExtrema();updatePctFromView();distRender(st);table(st,lastW,t);$('rangeGroup').onclick=e=>{const b=e.target.closest('.rangeBtn');if(!b||b.dataset.range==='custom')return;applyRange(b.dataset.range)};$('exportCsv').disabled=false;$('exportCsv').onclick=csv;setStatus(`已加载 ${rows.length} 条 · ${st.last.date}`)}catch(e){console.error(e);showError(`看板加载失败：${e.message}。请检查 data/indicator.json、Pages 部署与浏览器控制台。`);setStatus('加载失败',1)}}
 ratioChart.on('dataZoom',scheduleRatioExtrema);
-pctChart.on('legendselectchanged',schedulePctExtrema);
-addEventListener('resize',()=>{ratioChart.resize();pctChart.resize();distChart.resize();scheduleRatioExtrema();schedulePctExtrema()});
+pctChart.on('dataZoom',()=>{
+  const z=getPctZoom();
+  if(z){
+    pctZoom=z;
+    pctZoomDirty=z.start>.05||z.end<99.95;
+  }
+  schedulePctVisualStats();
+});
+$('pctResetBtn').onclick=resetPctZoom;
+$('syncToggle').onclick=()=>{
+  pctSync=!pctSync;
+  const btn=$('syncToggle');
+  btn.classList.toggle('off',!pctSync);
+  btn.setAttribute('aria-pressed',String(pctSync));
+  btn.textContent=pctSync?'视图联动：开':'独立缩放：开';
+  if(pctSync){
+    pctZoomDirty=false;
+    resetPctZoom();
+  }
+};
+addEventListener('resize',()=>{ratioChart.resize();pctChart.resize();distChart.resize();scheduleRatioExtrema();schedulePctVisualStats()});
 load();
 </script>
 </body>
