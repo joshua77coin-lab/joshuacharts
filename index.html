@@ -218,10 +218,10 @@ function distRender(st){const vals=rows.map(x=>x.ratio),min=Math.min(...vals),ma
 function windowTable(w){const all=rows.map(d=>d.ratio),y5=windowRatios(5),y10=windowRatios(10);const defs=[['近5年',y5,w.p5],['近10年',y10,w.p10],['全历史',all,rows.at(-1).percentile]];$('windowBody').innerHTML=defs.map(([n,vals,p])=>{const z=zone(p);return`<tr><td><b>${n}</b></td><td class="num">${fmt(quantile(vals,.1),3)}</td><td class="num">${fmt(quantile(vals,.5),3)}</td><td class="num">${fmt(quantile(vals,.9),3)}</td><td class="num"><span class="tag ${z.cls}">${pct(p)}</span></td></tr>`}).join('')}
 function table(st,w,t){const dist=(a,b)=>a/b-1;const momTag=(v,txt)=>`<span class="tag ${v>=0?'red':'green'}">${txt}</span>`;const html=[['历史最高',fmt(st.max.ratio),st.max.date,`距高点 ${sp(st.dd)}`,'red'],['历史最低',fmt(st.min.ratio),st.min.date,`距低点 ${sp(dist(st.last.ratio,st.min.ratio))}`,'green'],['历史均值 / 中位数',`${fmt(st.mean)} / ${fmt(st.med)}`,'全部样本',`均值偏离 ${sp(dist(st.last.ratio,st.mean))}`,'purple'],['近一年高低点',`${fmt(st.ymin.ratio,3)}–${fmt(st.ymax.ratio,3)}`,'近1年',`距年高 ${sp(dist(st.last.ratio,st.ymax.ratio))}`,'orange'],['MA20 / MA60',`${fmt(st.ma20,3)} / ${fmt(st.ma60,3)}`,'最新交易日',t.text,'blue'],['MA250',fmt(st.ma250,3),'约250个交易日',st.ma250?sp(dist(st.last.ratio,st.ma250)):'样本不足','slate'],['当前回撤 / 历史最大回撤',`${sp(st.dd)} / ${sp(st.maxDd)}`,'基于历史峰值','回撤用于衡量相对强弱回落幅度','red'],['20 / 60日动量',`${sp(st.d20)} / ${sp(st.d60)}`,'短中期',momTag(st.d20,'20日')+' '+momTag(st.d60,'60日'),'blue'],['1/3/5/10年分位',`${pct(w.p1)} / ${pct(w.p3)} / ${pct(w.p5)} / ${pct(w.p10)}`,'完整滚动窗口','窗口越短越反映近期相对强弱','purple']];$('statsBody').innerHTML=html.map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td>${r[2]}</td><td><span class="tag ${r[4]}">${r[3]}</span></td></tr>`).join('');$('tableCount').textContent=rows.length.toLocaleString('zh-CN')+' 个交易日'}
 let syncEnabled=true;
-function presetStartPercent(r){
-  if(r==='all')return 0;
-  const y=+r.replace('y',''),cut=sy(rows.at(-1).date,y),i=rows.findIndex(d=>pd(d.date)>=cut);
-  return i>0?i/rows.length*100:0;
+const DAY_MS=864e5;
+function presetStartValue(r){
+  if(r==='all')return pd(rows[0].date).getTime();
+  return sy(rows.at(-1).date,+r.replace('y','')).getTime();
 }
 function setRangeActive(r){
   document.querySelectorAll('#rangeGroup [data-range]').forEach(btn=>{
@@ -232,20 +232,26 @@ function setRangeActive(r){
 }
 function syncRangeButtons(){
   if(!rows.length)return;
-  const zoom=((ratioChart.getOption()||{}).dataZoom||[]).find(z=>Number.isFinite(+z.start)&&Number.isFinite(+z.end));
-  if(!zoom)return;
-  const start=+zoom.start,end=+zoom.end;
+  const[a,b]=visibleDomain(ratioChart);
+  const endT=pd(rows.at(-1).date).getTime();
   let matched='custom';
-  if(end>=99.2&&start<=0.8)matched='all';
-  for(const r of ['1y','3y','5y']){
-    const expected=presetStartPercent(r);
-    if(end>=99.2&&Math.abs(start-expected)<=1.4){matched=r;break}
+  if(Math.abs(b-endT)<=18*DAY_MS){
+    if(Math.abs(a-pd(rows[0].date).getTime())<=18*DAY_MS)matched='all';
+    for(const r of ['1y','3y','5y']){
+      if(Math.abs(a-presetStartValue(r))<=18*DAY_MS){matched=r;break}
+    }
   }
   setRangeActive(matched);
 }
+function chartZoomRange(chart){
+  const zoom=((chart.getOption()||{}).dataZoom||[]).find(z=>Number.isFinite(+z.startValue)||Number.isFinite(+z.start));
+  if(!zoom)return null;
+  if(Number.isFinite(+zoom.startValue)&&Number.isFinite(+zoom.endValue))return[+zoom.startValue,+zoom.endValue];
+  return visibleDomain(chart);
+}
 function alignPctZoom(){
-  const zoom=((ratioChart.getOption()||{}).dataZoom||[]).find(z=>Number.isFinite(+z.start)&&Number.isFinite(+z.end));
-  if(zoom)pctChart.dispatchAction({type:'dataZoom',start:zoom.start,end:zoom.end});
+  const range=chartZoomRange(ratioChart);
+  if(range)pctChart.dispatchAction({type:'dataZoom',startValue:range[0],endValue:range[1]});
 }
 function setChartSync(enabled){
   syncEnabled=enabled;
@@ -265,9 +271,10 @@ function setChartSync(enabled){
 }
 function applyRange(r){
   if(!rows.length||r==='custom')return;
-  const start=presetStartPercent(r);
-  ratioChart.dispatchAction({type:'dataZoom',start,end:100});
-  pctChart.dispatchAction({type:'dataZoom',start,end:100});
+  const startValue=presetStartValue(r);
+  const endValue=pd(rows.at(-1).date).getTime();
+  ratioChart.dispatchAction({type:'dataZoom',startValue,endValue});
+  if(syncEnabled)pctChart.dispatchAction({type:'dataZoom',startValue,endValue});
   setRangeActive(r);
 }
 function csv(){const body='date,ratio,percentile\n'+rows.map(d=>`${d.date},${d.ratio},${d.percentile}`).join('\n'),u=URL.createObjectURL(new Blob(['\ufeff'+body],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=`indicator_${rows.at(-1).date}.csv`;a.click();URL.revokeObjectURL(u)}
