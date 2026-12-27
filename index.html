@@ -150,8 +150,18 @@ function rolling(data,y){
   }
   return out;
 }
-function cybAxisMin(v){const span=Math.max((v.max-v.min)||Math.abs(v.max)||1,1);return v.min-span*0.95}
-function cybAxisMax(v){const span=Math.max((v.max-v.min)||Math.abs(v.max)||1,1);return v.max+span*0.06}
+const CYB_AMPLIFY=1.20;
+function cybAxisBounds(v){
+  const span=Math.max((v.max-v.min)||Math.abs(v.max)||1,1);
+  const baseLowerPad=span*0.95,baseUpperPad=span*0.06;
+  const baseTotal=span+baseLowerPad+baseUpperPad;
+  const amplifiedTotal=baseTotal/CYB_AMPLIFY;
+  const pad=Math.max(amplifiedTotal-span,0);
+  const lowerRatio=baseLowerPad/(baseLowerPad+baseUpperPad);
+  return {min:v.min-pad*lowerRatio,max:v.max+pad*(1-lowerRatio)};
+}
+function cybAxisMin(v){return cybAxisBounds(v).min}
+function cybAxisMax(v){return cybAxisBounds(v).max}
 function cybOverlaySeries(kind){const isPct=kind==='pct';return{name:OVERLAY_NAME,type:'line',yAxisIndex:1,data:rows.map(d=>[d.date,d.cybClose]),showSymbol:false,symbol:'none',smooth:false,lineStyle:{width:isPct?1.85:1.75,color:OVERLAY_COLOR,type:'solid',opacity:isPct ? .96 : .9,...(isPct?{shadowColor:isDark?'rgba(2,6,23,.55)':'rgba(255,255,255,.78)',shadowBlur:3,shadowOffsetY:0}:{})},itemStyle:{color:OVERLAY_COLOR},emphasis:{disabled:true},z:isPct?5:1};}
 function ma(values,w,i){if(i===undefined)return values.map((_,idx)=>ma(values,w,idx));if(i+1<w)return null;let s=0;for(let j=i-w+1;j<=i;j++)s+=values[j];return s/w}
 function zone(p){if(p==null)return{text:'样本不足',cls:'slate'};if(p>=.9)return{text:'极高分位',cls:'red'};if(p<=.1)return{text:'极低分位',cls:'green'};if(p>=.65)return{text:'中高',cls:'orange'};if(p<=.35)return{text:'中低',cls:'blue'};return{text:'中性',cls:'orange'}}
