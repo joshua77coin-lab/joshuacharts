@@ -63,7 +63,7 @@
 </section>
 
 <section class="card chartCard">
- <div class="chartHead"><div><div class="chartTitle">双指数走势：创业板指 / 中证红利</div><div class="chartDesc">红线为创业板指（左轴），棕黄线为中证红利（右轴）；20/60/120/250日均线仅对应创业板指。支持独立缩放，开启三图联动后与比值图、百分位图同步时间范围。</div></div><div class="chartActions"><div class="rangeGroup" id="cybRangeGroup"><button class="rangeBtn" data-range="1y">近1年</button><button class="rangeBtn" data-range="3y">近3年</button><button class="rangeBtn" data-range="5y">近5年</button><button class="rangeBtn" data-range="10y">近10年</button><button class="rangeBtn active" data-range="all">全部</button><button class="rangeBtn custom" id="cybCustomRangeBtn" data-range="custom">自定义区间</button></div></div></div>
+ <div class="chartHead"><div><div class="chartTitle">双指数走势：创业板指 / 中证红利</div><div class="chartDesc">红线为创业板指（左轴），蓝色线为中证红利（右轴）；20/60/120/250日均线仅对应创业板指。支持独立缩放，开启三图联动后与比值图、百分位图同步时间范围。</div></div><div class="chartActions"><div class="rangeGroup" id="cybRangeGroup"><button class="rangeBtn" data-range="1y">近1年</button><button class="rangeBtn" data-range="3y">近3年</button><button class="rangeBtn" data-range="5y">近5年</button><button class="rangeBtn" data-range="10y">近10年</button><button class="rangeBtn active" data-range="all">全部</button><button class="rangeBtn custom" id="cybCustomRangeBtn" data-range="custom">自定义区间</button></div></div></div>
  <div class="rangeStats" id="cybRangeStats" aria-live="polite"></div>
  <div id="cybChart" class="chart mid"></div>
 </section>
@@ -113,7 +113,7 @@
 const DATA_URL='./data/indicator.json';
 const isDark=document.documentElement.dataset.theme==='dark';
 const OVERLAY_NAME='创业板指(右轴)',OVERLAY_COLOR=isDark?'#fb923c':'#ea580c',OVERLAY_AXIS_COLOR=isDark?'#fdba74':'#c2410c';
-const DZ_NAME='中证红利',DZ_COLOR=isDark?'#fbbf24':'#b45309',DZ_AXIS_COLOR=isDark?'#fcd34d':'#92400e';
+const DZ_NAME='中证红利',DZ_COLOR=isDark?'#93c5fd':'#2563eb',DZ_AXIS_COLOR=isDark?'#bfdbfe':'#1d4ed8';
 const MA_NAMES=['MA20','MA60','MA120','MA250'];
 let overlayVisible=(()=>{try{return localStorage.getItem('rs-cyb-overlay')!=='0'}catch(e){return true}})();
 let maVisible=(()=>{try{return localStorage.getItem('rs-ma-visible')==='1'}catch(e){return false}})();
@@ -151,7 +151,7 @@ function rolling(data,y){
   }
   return out;
 }
-const CYB_AMPLIFY={ratio:1.20,pct:1.32};
+const CYB_AMPLIFY={ratio:1.20,pct:1.45};
 function cybAxisBounds(v,kind='ratio'){
   const span=Math.max((v.max-v.min)||Math.abs(v.max)||1,1);
   const baseLowerPad=span*0.95,baseUpperPad=span*0.06;
@@ -182,7 +182,7 @@ function cybExtremeMarkPoints(hi,lo,chart){
     if(chart){const[a,b]=visibleDomain(chart),t=pd(o.date).getTime(),span=b-a;if(t>a+span*.88)align='right';else if(t<a+span*.12)align='left'}
     return{coord:[o.date,o.value],value:[o.date,o.value],symbol:'circle',symbolSize:7,z:21,
       itemStyle:{color,borderColor:'#fff',borderWidth:2,shadowBlur:6,shadowColor:'rgba(15,23,42,.22)'},
-      label:{show:true,position:kind==='hi'?'top':'bottom',align,distance:9,offset:kind==='hi'?[0,13]:[0,-13],color:'#fff',fontSize:9.5,fontWeight:850,lineHeight:13,padding:[3,6],borderRadius:7,backgroundColor:color,
+      label:{show:true,position:kind==='hi'?'bottom':'top',align,distance:9,offset:kind==='hi'?[0,-13]:[0,13],color:'#fff',fontSize:9.5,fontWeight:850,lineHeight:13,padding:[3,6],borderRadius:7,backgroundColor:color,
         formatter:`创业板${kind==='hi'?'高':'低'} ${o.value.toFixed(2)}\n${o.date}`}};
   };
   return hi.date===lo.date&&hi.value===lo.value?[make(hi,'hi')]:[make(hi,'hi'),make(lo,'lo')];
@@ -247,10 +247,11 @@ function rangeStatsHTML(view,hi,lo,formatValue,showName,customLabel){
   const item=(cls,label,o)=>`<span class="rsItem ${cls}">${label}<b>${formatValue(o.value)}</b>${showName&&o.name?`<em>${o.name}</em>`:''}<i>${o.date}</i></span>`;
   return`<span class="rsLabel">${range}</span>${item('hi','最高',hi)}${item('lo','最低',lo)}`;
 }
-function extremeMarkPoints(hi,lo,formatValue,showName,chart){
+function extremeMarkPoints(hi,lo,formatValue,showName,chart,opts={}){
   if(!hi||!lo)return[];
+  const prefix=opts.prefix||'区间';
   const make=(o,kind)=>{
-    const color=kind==='hi'?'#dc2626':'#059669';
+    const color=kind==='hi'?(opts.hi||'#dc2626'):(opts.lo||'#059669');
     const second=showName&&o.name?`${o.name} · ${o.date}`:o.date;
     let align='center';
     if(chart){
@@ -261,7 +262,7 @@ function extremeMarkPoints(hi,lo,formatValue,showName,chart){
     return{coord:[o.date,o.value],value:[o.date,o.value],symbol:'circle',symbolSize:8,z:20,
       itemStyle:{color,borderColor:'#fff',borderWidth:2,shadowBlur:7,shadowColor:'rgba(15,23,42,.22)'},
       label:{show:true,position:kind==='hi'?'top':'bottom',align,distance:7,color:'#fff',fontSize:10,fontWeight:850,lineHeight:14,padding:[4,7],borderRadius:7,backgroundColor:color,
-        formatter:`${kind==='hi'?'区间高':'区间低'} ${formatValue(o.value)}\n${second}`}};
+        formatter:`${kind==='hi'?`${prefix}高`:`${prefix}低`} ${formatValue(o.value)}\n${second}`}};
   };
   return hi.date===lo.date&&hi.value===lo.value?[make(hi,'hi')]:[make(hi,'hi'),make(lo,'lo')];
 }
@@ -462,7 +463,11 @@ function updateCybExtrema(){
   setRangeActive('cybRangeGroup',cybRange);
   const label=`${cybRange==='custom'?'自定义缩放':rangeDisplayName(cybRange)+'统计区间'} · ${view[0].date} 至 ${view.at(-1).date}`;
   $('cybRangeStats').innerHTML=rangeStatsHTML(view,hi,lo,v=>v.toFixed(2),false,label)+extremeStatsHTML(dzHi,dzLo,'中证红利');
-  cybChart.setOption({series:[{markPoint:{data:extremeMarkPoints(hi,lo,v=>v.toFixed(2),false,cybChart)}}]});
+  cybChart.setOption({series:[
+    {markPoint:{data:extremeMarkPoints(hi,lo,v=>v.toFixed(2),false,cybChart)}},
+    {markPoint:{data:extremeMarkPoints(dzHi,dzLo,v=>v.toFixed(2),false,cybChart,{hi:DZ_COLOR,lo:'#0891b2',prefix:'红利'})}},
+    {},{},{},{}
+  ]});
 }
 function applyCybRange(r){
   cybRange=r;
