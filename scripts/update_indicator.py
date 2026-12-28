@@ -2,7 +2,7 @@
 创业板指 / 中证红利相对强弱数据更新脚本
 
 输出：data/indicator.json
-字段：date, cyb_close, ratio, percentile
+字段：date, cyb_close, dz_close, ratio, percentile
 
 数据源：
 1. 腾讯行情接口 ak.index_zh_daily_tx（主数据源，已验证两个指数均有完整数据）
@@ -154,6 +154,7 @@ def build_records() -> list[dict]:
             {
                 "date": dt.strftime("%Y-%m-%d"),
                 "cyb_close": float(row["cyb"]),
+                "dz_close": float(row["zhdh"]),
                 "ratio": float(row["ratio"]),
                 "percentile": float(row["percentile"]),
             }
