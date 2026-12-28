@@ -64,20 +64,20 @@
 </section>
 
 <section class="card chartCard">
- <div class="chartHead"><div><div class="chartTitle">双指数走势：创业板指 / 中证红利</div><div class="chartDesc">红线为创业板指（左轴），蓝色线为中证红利（右轴）；20/60/120/250日均线仅对应创业板指。支持独立缩放，开启三图联动后与比值图、百分位图同步时间范围；点击曲线可打开局部放大弹窗。</div></div><div class="chartActions"><div class="rangeGroup" id="cybRangeGroup"><button class="rangeBtn" data-range="1y">近1年</button><button class="rangeBtn" data-range="3y">近3年</button><button class="rangeBtn" data-range="5y">近5年</button><button class="rangeBtn" data-range="10y">近10年</button><button class="rangeBtn active" data-range="all">全部</button><button class="rangeBtn custom" id="cybCustomRangeBtn" data-range="custom">自定义区间</button></div></div></div>
+ <div class="chartHead"><div><div class="chartTitle">双指数走势：创业板指 / 中证红利</div><div class="chartDesc">红线为创业板指（左轴），蓝色线为中证红利（右轴）；20/60/120/250日均线仅对应创业板指。支持独立缩放，开启三图联动后与比值图、百分位图同步时间范围；点击图内位置可打开局部放大弹窗。</div></div><div class="chartActions"><div class="rangeGroup" id="cybRangeGroup"><button class="rangeBtn" data-range="1y">近1年</button><button class="rangeBtn" data-range="3y">近3年</button><button class="rangeBtn" data-range="5y">近5年</button><button class="rangeBtn" data-range="10y">近10年</button><button class="rangeBtn active" data-range="all">全部</button><button class="rangeBtn custom" id="cybCustomRangeBtn" data-range="custom">自定义区间</button></div></div></div>
  <div class="rangeStats" id="cybRangeStats" aria-live="polite"></div>
  <div id="cybChart" class="chart mid"></div>
 </section>
 
 <section class="card chartCard">
- <div class="chartHead"><div><div class="chartTitle">比值走势、均线与历史极值</div><div class="chartDesc">含 0.700 高估提示线、0.300 低估提示线、历史均值线，以及20/60/120/250日均线；橙色线为创业板指收盘点位（右轴，量程上移），用于对照价格高低点与比值高低点；滚轮和底部滑块只改变观察窗口，区间按钮决定统计范围；点击曲线可打开局部放大弹窗。</div></div><div class="chartActions"><div class="rangeGroup" id="rangeGroup"><button class="rangeBtn" data-range="1y">近1年</button><button class="rangeBtn" data-range="3y">近3年</button><button class="rangeBtn" data-range="5y">近5年</button><button class="rangeBtn" data-range="10y">近10年</button><button class="rangeBtn active" data-range="all">全部</button><button class="rangeBtn custom" id="customRangeBtn" data-range="custom">自定义区间</button></div></div></div>
+ <div class="chartHead"><div><div class="chartTitle">比值走势、均线与历史极值</div><div class="chartDesc">含 0.700 高估提示线、0.300 低估提示线、历史均值线，以及20/60/120/250日均线；橙色线为创业板指收盘点位（右轴，量程上移），用于对照价格高低点与比值高低点；滚轮和底部滑块只改变观察窗口，区间按钮决定统计范围；点击图内位置可打开局部放大弹窗。</div></div><div class="chartActions"><div class="rangeGroup" id="rangeGroup"><button class="rangeBtn" data-range="1y">近1年</button><button class="rangeBtn" data-range="3y">近3年</button><button class="rangeBtn" data-range="5y">近5年</button><button class="rangeBtn" data-range="10y">近10年</button><button class="rangeBtn active" data-range="all">全部</button><button class="rangeBtn custom" id="customRangeBtn" data-range="custom">自定义区间</button></div></div></div>
  <div class="rangeStats" id="ratioRangeStats" aria-live="polite"></div>
  <div id="ratioChart" class="chart dual"></div>
 </section>
 
 <section class="card chartCard">
  <div class="chartHead">
-  <div><div id="pctTitle" class="chartTitle">当前可见区间百分位</div><div class="chartDesc">按百分位图当前所选/缩放区间内的全部比值实时排名；95%为高分位线，10%为低分位线，50%为中位数。默认独立缩放，开启三图联动后与创业板图、比值图共享日期范围；橙色线为创业板指收盘点位（右轴，量程上移），用于观察高分位/低分位与指数高低点的共振或背离；点击曲线可打开局部放大弹窗。</div></div>
+  <div><div id="pctTitle" class="chartTitle">当前可见区间百分位</div><div class="chartDesc">按百分位图当前所选/缩放区间内的全部比值实时排名；95%为高分位线，10%为低分位线，50%为中位数。默认独立缩放，开启三图联动后与创业板图、比值图共享日期范围；橙色线为创业板指收盘点位（右轴，量程上移），用于观察高分位/低分位与指数高低点的共振或背离；点击图内位置可打开局部放大弹窗。</div></div>
   <div class="chartActions">
    <div class="rangeGroup" id="pctRangeGroup">
     <button class="rangeBtn" data-range="1y">近1年</button>
@@ -114,7 +114,7 @@
  <div class="zoomPanel">
   <div class="zoomHead">
    <div id="zoomTitle" class="zoomTitle">局部放大</div>
-   <div class="zoomHeadRight"><span class="zoomHint">点击曲线进入；弹窗内可滚轮缩放，Esc 或点击空白处关闭</span><button id="zoomClose" class="zoomClose" type="button" aria-label="关闭放大图">×</button></div>
+   <div class="zoomHeadRight"><span class="zoomHint">点击图内位置进入；弹窗内可滚轮缩放，Esc 或点击空白处关闭</span><button id="zoomClose" class="zoomClose" type="button" aria-label="关闭放大图">×</button></div>
   </div>
   <div id="zoomChart" class="zoomChart"></div>
  </div>
@@ -137,7 +137,7 @@ function openZoom(src,title,params){
   const sourceOpt=src.getOption();
   const [a,b]=visibleDomain(src);
   const rawDate=params&&(params.value&&params.value[0]||params.name||params.axisValue);
-  let center=rawDate?pd(String(rawDate)).getTime():NaN;
+  let center=rawDate==null?NaN:(typeof rawDate==='number'?rawDate:pd(String(rawDate)).getTime());
   if(!Number.isFinite(center)||center<a||center>b)center=(a+b)/2;
   const span=Math.max((b-a)*0.18,20*864e5);
   let min=Math.max(a,center-span/2),max=Math.min(b,center+span/2);
@@ -164,7 +164,13 @@ function bindZoomChart(chart,title){
   const zr=chart.getZr();
   zr.on('mousedown',e=>{downX=e.offsetX;downY=e.offsetY;dragMoved=false});
   zr.on('mouseup',e=>{if(Math.hypot(e.offsetX-downX,e.offsetY-downY)>5)dragMoved=true});
-  chart.on('click',params=>{if(dragMoved)return;if(params.componentType==='series'||params.componentType==='markPoint')openZoom(chart,title,params)});
+  zr.on('click',e=>{
+    if(dragMoved)return;
+    if(e.offsetY>chart.getHeight()-52)return;
+    let rawDate=null;
+    try{const coords=chart.convertFromPixel({seriesIndex:0},[e.offsetX,e.offsetY]);rawDate=coords&&coords[0];}catch(_){}
+    openZoom(chart,title,{value:[rawDate]});
+  });
 }
 let rows=[],activeWindows=null,ratioRaf=0,pctVisualRaf=0;
 let ratioRange='all',cybRange='all',pctRange='all',linkCharts=false,syncingViewport=false,pctCache=null;
